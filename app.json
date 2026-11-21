@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "BCOBCA Seller",
+    "slug": "bcobca-seller",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "bcobca-seller",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.bcobca.seller" },
+    "android": { "package": "com.bcobca.seller" },
+    "web": { "output": "single", "name": "BCOBCA Seller" },
+    "plugins": ["expo-router"]
+  }
+}

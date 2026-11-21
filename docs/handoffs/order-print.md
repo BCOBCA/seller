@@ -1,0 +1,10 @@
+# Seller order printing
+
+- Seller detail header now includes `In phiếu đơn hàng` on web beside the existing confirmation action. Printing uses the currently loaded, store-scoped detail and shop metadata; it does not create/update orders or shipments. Native hides the action.
+- A6 monochrome packing-slip preview includes order number/date, store and receiver details, historical line items/variant/quantity (SKU omitted), stored totals, payment status, COD and locally generated Code 128 SVG. Active shipment tracking is used when present; otherwise the barcode explicitly represents the order ID. Paid, non-COD, cancelled, refunded and completed orders never request additional COD; missing payment metadata is explicit.
+- Recipient/store phone fields expose only the first three and last two digits; formatted numbers are normalized and short numbers fully masked. All dynamic HTML text is escaped. The new tab is detached from its opener; no external images/fonts/barcode endpoints are used. Popup blocking reports an inline error. Preview supports Print / Save PDF and Close; cancelling the system dialog leaves the preview available. This is a packing slip, not an official GHN routing label or tax invoice.
+- New dependency: `@bwip-js/generic` 4.11.4, using its dedicated Code 128 renderer and SVG drawing context. Generated output is offline.
+- Validation: all 197 seller tests pass; typecheck, lint and web export pass. Synthetic browser preview: a typical one-product slip fits the A6 content area without horizontal overflow; 30-item fixture retains all rows, repeating table header and avoiding row splits. No customer orders or printing devices were changed during verification.
+- Spec: ../specs/order-print.md. Main files: src/features/order-print-document.ts, src/features/print-order.web.ts, src/components/orders/OrderPrintButton.tsx, src/screens/OrderDetailScreen.tsx.
+
+- Print privacy follow-up: 203 seller tests pass after SKU removal and phone masking, plus typecheck/lint. Synthetic browser preview confirms masked phone fields and variant-only product metadata.

@@ -1,0 +1,7 @@
+# Seller notifications reference layout
+
+- Match supplied reference: 220px sidebar with all/order/store/product/system counts, compact title/action strip, read-status tabs, sort dropdown, pale pink unread rows, category icons, unread dots, read/unread badges and target chevrons. Keep existing seller header/footer and typography. Below 900px categories scroll horizontally; below 600px simplify rows and stack header actions.
+- Load durable account-scoped inbox through existing paginated API (100/page), then filter/sort and show 10 rows per UI page. Counts cover all loaded notifications. Classify strictly from target metadata, not message wording. Unknown metadata is system. Do not invent shipment/order status badges because current API does not expose event status.
+- Preserve metadata in mapper. Opening a row marks it read before navigating to known order/product/store targets. Unknown targets only mark read. Mark-all covers loaded unread items in batches of five. Disable concurrent writes, refresh after success or partial failure, preserve visible errors, publish changes to shared bell state. Account changes remount/reset inbox; ignore late work after unmount.
+- Implement helpers/tests → dedicated screen/presentational view → desktop/mobile browser checks and tests/typecheck/lint. No backend/schema/dependency changes; no synthetic production notifications.
+- Verify: `node node_modules/vitest/vitest.mjs run --pool=threads`; `node node_modules/typescript/bin/tsc --noEmit`; `node node_modules/eslint/bin/eslint.js app src tests`.
