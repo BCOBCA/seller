@@ -37,7 +37,7 @@ export default function DashboardScreen() {
     { title: 'Quản lý sản phẩm', Icon: ShoppingCart, tone: '#257EE9', background: '#E8F3FF', onPress: () => router.navigate('/products') },
     { title: 'Quản lý đơn hàng', Icon: ClipboardList, tone: '#9152D9', background: '#F2EAFD', onPress: () => router.navigate('/orders') },
     { title: 'Xem đánh giá', Icon: MessageSquare, tone: '#D77722', background: '#FFF1E2', onPress: () => router.push('/reviews') },
-    { title: 'Tạo khuyến mãi', Icon: Tag, tone: '#35995D', background: '#E5F6E9', disabled: true, onPress: undefined },
+    { title: 'Tạo khuyến mãi', Icon: Tag, tone: '#35995D', background: '#E5F6E9', disabled: false, onPress: () => router.push('/vouchers') },
     { title: 'Xem báo cáo', Icon: BarChart3, tone: '#367ED0', background: '#EAF3FF', onPress: undefined },
   ];
   const periodButton = (hero = false) => <Pressable accessibilityRole="button" accessibilityLabel={`Khoảng thời gian: ${period} ngày gần đây. Chọn khoảng thời gian`} accessibilityState={{ expanded: pickerOpen }} onPress={() => setPickerOpen(true)} style={({ pressed }) => [styles.period, hero && styles.heroPeriod, pressed && styles.pressed]}><CalendarDays size={13} color={hero ? '#FFFFFF' : colors.muted} /><Text style={[styles.periodText, hero && styles.heroText]}>{period} ngày gần đây</Text><ChevronDown size={13} color={hero ? '#FFFFFF' : colors.muted} /></Pressable>;
