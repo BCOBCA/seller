@@ -14,10 +14,21 @@ vi.mock('react-native', () => {
     Pressable: ({ children, accessibilityLabel, disabled, onPress }: { children?: React.ReactNode; accessibilityLabel?: string; disabled?: boolean; onPress: () => void }) => { if (accessibilityLabel && !disabled) state.actions[accessibilityLabel] = onPress; return <button disabled={disabled}>{children}</button>; },
   };
 });
-vi.mock('lucide-react-native', () => ({ X: () => null, Star: () => null, MessageSquare: () => null }));
+vi.mock('lucide-react-native', () => ({ X: () => null, Star: (props: Record<string, unknown>) => <svg {...props} />, MessageSquare: () => null }));
 vi.mock('../src/components/ui', () => ({ Button: ({ title, disabled, onPress }: { title: string; disabled?: boolean; onPress: () => void }) => { if (!disabled) state.actions[title] = onPress; return <button disabled={disabled}>{title}</button>; }, EmptyState: ({ title }: { title: string }) => <div>{title}</div> }));
 const review: SellerReview = { id: 'r', productId: 'p', productName: 'Cotton shirt', productImageUrl: null, variantName: 'M', orderId: 'order-1', orderCode: 'BCA01', displayName: 'Buyer', rating: 4, content: '<script>Buyer review</script>', imageUrls: [], createdAt: '2026-11-21T08:00:00Z', revision: 'v1', reply: null };
 beforeEach(() => { state.actions = {}; state.close = undefined; });
+it.each([1, 4, 5])('renders %i stars without leaking native accessibility props into web SVGs', rating => {
+  const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    const html = renderToStaticMarkup(<ReviewReplyDialog review={{ ...review, rating }} busy={false} onClose={vi.fn()} onSubmit={vi.fn()} />);
+    expect(errors).not.toHaveBeenCalled();
+    expect(html.match(/<svg\b/g)).toHaveLength(5);
+    expect(html.match(/aria-hidden="true"/g)).toHaveLength(5);
+    expect(html.match(/fill="#EAA924"/g)).toHaveLength(rating);
+    expect(html.match(/fill="transparent"/g) ?? []).toHaveLength(5 - rating);
+  } finally { errors.mockRestore(); }
+});
 it('shows real product/order context, reply status and escaped buyer content', () => {
   const onFilter = vi.fn(), onReply = vi.fn(), onProduct = vi.fn(), onOrder = vi.fn();
   const html = renderToStaticMarkup(<SellerReviewsView data={{ page: 1, totalPages: 1, totalItems: 1, items: [review] }} loading={false} filters={emptyReviewFilters} onFilter={onFilter} page={1} onPage={vi.fn()} onReply={onReply} onRetry={vi.fn()} onProduct={onProduct} onOrder={onOrder} />);

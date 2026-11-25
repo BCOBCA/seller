@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
-import type { TextInputProps, ViewStyle } from 'react-native';
+import type { StyleProp, TextInputProps, TextStyle, ViewStyle } from 'react-native';
 import { ArrowLeft, Coffee, Gift, Leaf, PackageOpen, RotateCw, Search, Shirt, Store } from 'lucide-react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { colors, ui } from '../theme';
@@ -12,8 +12,8 @@ import { apiBaseUrl } from '../services/api';
 import { AutoGrowingTextInput } from './AutoGrowingTextInput';
 import { enableHorizontalMouseDrag } from './horizontal-mouse-drag';
 
-export function Page({ title, subtitle, children, action, headerAction, back = false, maxWidth = 760, showHeader = true, compact = false }: {
-  title: string; subtitle?: string; children: React.ReactNode; action?: React.ReactNode; headerAction?: React.ReactNode; back?: boolean; maxWidth?: number; showHeader?: boolean; compact?: boolean;
+export function Page({ title, titleStyle, subtitle, children, action, headerAction, back = false, maxWidth = 760, showHeader = true, compact = false }: {
+  title: string; titleStyle?: StyleProp<TextStyle>; subtitle?: string; children: React.ReactNode; action?: React.ReactNode; headerAction?: React.ReactNode; back?: boolean; maxWidth?: number; showHeader?: boolean; compact?: boolean;
 }) {
   const router = useRouter();
   const { width } = useWindowDimensions();
@@ -31,7 +31,7 @@ export function Page({ title, subtitle, children, action, headerAction, back = f
       {showHeader && <View style={[ui.between, compact && { flexWrap: 'wrap' }]}>
         <View style={[ui.row, { flex: 1 }, compact && { minWidth: 180 }]}>
           {back && <Pressable accessibilityRole="button" accessibilityLabel="Quay lại" onPress={() => router.canGoBack() ? router.back() : router.replace('/')} style={styles.back}><ArrowLeft size={compact ? 18 : 22} color={colors.text} /></Pressable>}
-          <View style={{ flex: 1, gap: 4 }}><Text ref={headingRef} {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})} accessibilityRole="header" style={[styles.pageTitle, compact && { fontSize: 20, lineHeight: 28 }]}>{title}</Text>{subtitle && <Text style={[ui.small, compact && { fontSize: 10, lineHeight: 16 }]}>{subtitle}</Text>}</View>
+          <View style={{ flex: 1, gap: 4 }}><Text ref={headingRef} {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})} accessibilityRole="header" style={[styles.pageTitle, compact && { fontSize: 20, lineHeight: 28 }, titleStyle]}>{title}</Text>{subtitle && <Text style={[ui.small, compact && { fontSize: 10, lineHeight: 16 }]}>{subtitle}</Text>}</View>
         </View>
         <View style={[ui.row, { marginLeft: 'auto' }]}>{headerAction}{action ?? <Pressable accessibilityRole="button" accessibilityLabel="Tải lại dữ liệu cửa hàng" onPress={() => void reload()} style={styles.back}><RotateCw size={compact ? 16 : 20} color={colors.primary} /></Pressable>}</View>
       </View>}
@@ -55,10 +55,11 @@ export function Button({ title, onPress, secondary = false, icon, disabled = fal
   </Pressable>;
 }
 
-export function Field({ label, hint, autoGrow = false, compact = false, ...props }: TextInputProps & { label: string; hint?: string; autoGrow?: boolean; compact?: boolean }) {
+export function Field({ label, hint, labelAction, autoGrow = false, compact = false, ...props }: TextInputProps & { label: string; hint?: string; labelAction?: React.ReactNode; autoGrow?: boolean; compact?: boolean }) {
   const desktop = useWindowDimensions().width >= 1000;
   const Input = autoGrow && props.multiline ? AutoGrowingTextInput : TextInput;
-  return <View style={{ gap: compact ? 5 : 6 }}><Text style={[ui.label, compact && { fontSize: 12, lineHeight: 17 }]}>{label}</Text>
+  const labelText = <Text style={[ui.label, compact && { fontSize: 12, lineHeight: 17 }]}>{label}</Text>;
+  return <View style={{ gap: compact ? 5 : 6 }}>{labelAction ? <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>{labelText}{labelAction}</View> : labelText}
     <Input accessibilityLabel={label} placeholderTextColor={colors.muted} {...props} style={[ui.input, compact && styles.compactInput, compact && !desktop && { minHeight: 44, fontSize: 14, paddingVertical: 11 }, props.multiline && { minHeight: 88, textAlignVertical: 'top' }, props.style]} />
     {hint && <Text style={ui.small}>{hint}</Text>}
   </View>;

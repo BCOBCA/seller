@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { validateVoucher, voucherDraft } from '../src/features/vouchers';
 
 describe('seller voucher input', () => {
-  const valid = () => ({ ...voucherDraft(), code: 'SHOP20K', name: 'Ưu đãi shop', discountValue: '20000' });
+  const valid = () => ({ ...voucherDraft(), code: 'SHOP20K', discountValue: '20000' });
+  it('submits fixed discounts without a program name or a stale percentage cap', () => {
+    const result = validateVoucher({ ...valid(), maxDiscount: 'invalid old cap' });
+    expect(result.errors).toEqual({});
+    expect(result.input).not.toHaveProperty('name');
+    expect(result.input.maxDiscount).toBeNull();
+  });
   it('converts Vietnam date/time to UTC and keeps whole-shop scope empty', () => {
     const d = { ...valid(), startsAt: '2099-01-01 07:00', expiresAt: '2099-01-02 07:00' };
     const result = validateVoucher(d);

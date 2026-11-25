@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { X } from 'lucide-react-native';
+import { Star, X } from 'lucide-react-native';
 import { Button } from '../ui';
 import { replyError, type SellerReview } from '../../features/reviews';
 import { colors, sectionHeading, ui } from '../../theme';
@@ -17,7 +17,7 @@ export function ReviewReplyDialog({ review, busy, error, onClose, onSubmit }: {
       <View accessibilityViewIsModal style={styles.panel}>
         <View style={ui.between}><Text {...sectionHeading} style={styles.title}>{review.reply ? 'Sửa phản hồi' : 'Phản hồi đánh giá'}</Text><Pressable accessibilityRole="button" accessibilityLabel="Đóng phản hồi" disabled={busy} onPress={close} style={styles.close}><X size={20} color={colors.muted} /></Pressable></View>
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 12 }}>
-          <View style={styles.quote}><Text style={styles.name}>{review.displayName} · {review.rating}/5 sao</Text><Text style={styles.body}>{review.content}</Text></View>
+          <View style={styles.quote}><View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}><Text style={styles.name}>{review.displayName}</Text><View accessible accessibilityRole="image" accessibilityLabel={`${review.rating} trên 5 sao`} style={{ flexDirection: 'row', gap: 3 }}>{[1, 2, 3, 4, 5].map(star => <Star key={star} aria-hidden={true} size={16} color={star <= review.rating ? '#EAA924' : '#D7D8DF'} fill={star <= review.rating ? '#EAA924' : 'transparent'} />)}</View></View><Text style={styles.body}>{review.content}</Text></View>
           <Text style={styles.name}>Phản hồi của cửa hàng</Text>
           <TextInput accessibilityLabel="Nội dung phản hồi" multiline autoFocus value={content} onChangeText={setContent} editable={!busy} maxLength={2000} placeholder="Cảm ơn và giải đáp trải nghiệm của khách hàng…" placeholderTextColor={colors.muted} style={styles.input} />
           <Text style={styles.counter}>{content.length}/2.000</Text>

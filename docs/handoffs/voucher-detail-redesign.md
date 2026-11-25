@@ -1,0 +1,9 @@
+# Seller voucher details
+
+- VoucherDetailScreen retains scoped fetching, retry/loading, pagination and early-end reason validation/request guards. Presentation lives in VoucherDetailView and voucher-detail.styles.
+- Two columns on desktop; stacked panels and wrapping header actions on narrow screens. Customer-style pink voucher preview shows shop badge, dashed edge, discount and minimum/cap, with no claim button or decorative gift. Metrics and info use real API values; utilization is usedCount/usageLimit, with a dash for unlimited allocation.
+- Information includes code, benefit, caps, scope/selected names, per-user limit, status, description and disable reason. Validity uses Vietnam time and dd/mm/yyyy. Management actions form a timeline; usage supports records, empty state and pagination.
+- Header preserves duplicate and eligible edit/end actions. Code-copy uses web clipboard with feedback/error, while code text remains selectable. Page gained an optional titleStyle; detail only suppresses the noninteractive heading's focus outline while retaining programmatic heading focus and interactive focus behavior.
+- Verified 290 seller tests, typecheck, targeted lint and completed web export. Browser checked desktop/narrow layout, selected products, code copy, duplicate route, usage page 2 and early-end validation/success with isolated fixture data; no API/schema changes. Final compact preview verified shop badge and absence of a claim action; console clean. Native device runtime was not exercised.
+- Preserve all earlier voucher/form work and unrelated review changes. No commit or push performed.
+- Voucher preview measures the validity panel via onLayout and matches its minimum height, with vertically centered content. Browser confirmed both panels are 125px tall for the desktop fixture. Seven focused tests, typecheck and targeted lint passed.
