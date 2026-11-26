@@ -7,6 +7,16 @@ const deferred = <T,>() => { let resolve!: (value: T) => void; const promise = n
 afterEach(() => vi.useRealTimers());
 
 describe('seller session renewal', () => {
+  it.each(['Seller', 'Admin', 'SuperAdmin'])('supports a single %s role and keeps store access after renewal', async role => {
+    const api = new SellerApi('http://localhost/api', async url => {
+      if (url.endsWith('/auth/login')) return reply({ ...session('initial', 'owner', new Date(Date.now() - 1000).toISOString()), user: { id: 'owner', fullName: 'Seller', roles: [role] } });
+      if (url.endsWith('/auth/refresh')) return reply({ ...session('renewed'), user: { id: 'owner', fullName: 'Seller', roles: [role] } });
+      return reply([{ id: 'owned-store', name: 'Owned store' }]);
+    });
+    expect(await api.login('seller', 'test-only-password')).toEqual({ id: 'owner', fullName: 'Seller' });
+    await expect(api.get('/seller/stores')).resolves.toEqual([{ id: 'owned-store', name: 'Owned store' }]);
+  });
+
   it('refreshes one time for simultaneous empty 401s and retries with the new bearer', async () => {
     let refreshes = 0;
     const refresh = deferred<Response>();
