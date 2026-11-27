@@ -12,7 +12,7 @@ export function RecentOrders({ orders, products }: { orders: Order[]; products: 
   const recent = [...orders].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 5);
   return <View style={styles.panel}>
     <View style={styles.heading}><Text {...sectionHeading} style={styles.title}>Đơn hàng gần đây</Text><Pressable accessibilityRole="button" onPress={() => router.navigate('/orders')} style={({ pressed }) => [styles.all, pressed && styles.pressed]}><Text style={styles.link}>Xem tất cả</Text><ArrowRight size={14} color={colors.primaryInk} /></Pressable></View>
-    <OrdersTable orders={recent} products={products} />
+    <OrdersTable orders={recent} products={products} showCustomer />
     {recent.length === 0 && <View style={styles.empty}><ShoppingBag size={30} strokeWidth={1.5} color={colors.muted} /><Text style={styles.emptyTitle}>Chưa có đơn hàng</Text><Text style={styles.secondary}>Các đơn hàng mới của cửa hàng sẽ xuất hiện tại đây.</Text></View>}
   </View>;
 }
@@ -36,7 +36,7 @@ export function OrdersTable({ orders, products, showCustomer = false }: { orders
     {width < 700 && orders.length > 0 && <Text style={styles.hint}>Cuộn ngang để xem đầy đủ thông tin đơn hàng</Text>}
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1 }}>
       <View style={styles.table}>
-        <View style={[styles.row, styles.tableHead]}><Text style={[styles.columnLabel, styles.code]}>Mã đơn hàng</Text><Text style={[styles.columnLabel, styles.product]}>Sản phẩm</Text><Text style={[styles.columnLabel, styles.value]}>Giá trị</Text><Text style={[styles.columnLabel, styles.time]}>Thời gian</Text><Text style={[styles.columnLabel, styles.status]}>Trạng thái</Text><View style={styles.chevron} /></View>
+        <View style={[styles.row, styles.tableHead]}><Text style={[styles.columnLabel, styles.code]}>Mã đơn hàng</Text><Text style={[styles.columnLabel, styles.product]}>{showCustomer ? 'Khách hàng / Sản phẩm' : 'Sản phẩm'}</Text><Text style={[styles.columnLabel, styles.value]}>Giá trị</Text><Text style={[styles.columnLabel, styles.time]}>Thời gian</Text><Text style={[styles.columnLabel, styles.status]}>Trạng thái</Text><View style={styles.chevron} /></View>
         {orders.map(order => {
           const item = order.items[0];
           const product = productsById.get(item?.productId);
