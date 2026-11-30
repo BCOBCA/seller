@@ -1,4 +1,4 @@
-export type OrderStatus = 'pending' | 'ready_to_ship' | 'shipping' | 'completed' | 'cancelled' | 'refunded';
+export type OrderStatus = 'pending' | 'ready_to_ship' | 'shipping' | 'delivered' | 'completed' | 'cancelled' | 'refunded' | 'returned';
 export type ProductFilter = 'all' | 'active' | 'out' | 'hidden';
 export type ProductArt = 'tea' | 'shirt' | 'coffee' | 'gift';
 export type Product = { id: string; name: string; price: number; stock: number; active: boolean; category: string; art: ProductArt; imageUrl?: string; variantCount?: number };
@@ -9,7 +9,7 @@ export type Order = {
 };
 export type Shop = { name: string; phone: string; address: string };
 export const statusLabels: Record<OrderStatus, string> = {
-  pending: 'Chờ xác nhận', ready_to_ship: 'Chờ giao hàng', shipping: 'Đang giao', completed: 'Hoàn thành', cancelled: 'Đã hủy', refunded: 'Đã hoàn tiền',
+  pending: 'Chờ xác nhận', ready_to_ship: 'Chờ giao hàng', shipping: 'Đang giao', delivered: 'Hoàn thành', completed: 'Hoàn thành', cancelled: 'Đã hủy', refunded: 'Đã hoàn tiền', returned: 'Vận chuyển hoàn về shop',
 };
 export const productFilters: { key: ProductFilter; label: string }[] = [
   { key: 'all', label: 'Tất cả' }, { key: 'active', label: 'Đang bán' }, { key: 'out', label: 'Hết hàng' }, { key: 'hidden', label: 'Tạm ẩn' },
@@ -39,7 +39,7 @@ const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036
 
 export function filterOrders(orders: Order[], query: string, status: OrderStatus | 'all' | 'returned'): Order[] {
   const search = normalize(query);
-  return orders.filter(order => (status === 'all' || order.status === status || (status === 'returned' && (order.status === 'cancelled' || order.status === 'refunded'))) && normalize(`${order.code ?? order.id} ${order.customer}`).includes(search));
+  return orders.filter(order => (status === 'all' || order.status === status || (status === 'completed' && order.status === 'delivered') || (status === 'returned' && (order.status === 'cancelled' || order.status === 'refunded'))) && normalize(`${order.code ?? order.id} ${order.customer}`).includes(search));
 }
 
 export function filterProducts(products: Product[], query: string, filter: ProductFilter): Product[] {

@@ -9,6 +9,7 @@ vi.mock('react-native', () => ({ Platform: { OS: 'web' }, ScrollView: ({ childre
 vi.mock('expo-router', () => ({ useFocusEffect: () => {}, useLocalSearchParams: () => ({}), useRouter: () => ({ push: vi.fn(), setParams: vi.fn() }) }));
 vi.mock('lucide-react-native', () => ({ ChevronRight: () => null, ShoppingBag: () => null }));
 vi.mock('../src/components/ui', () => ({
+  Button: ({ title }: { title: string }) => <button>{title}</button>,
   Card: Container, Page: ({ children, maxWidth }: { children: React.ReactNode; maxWidth: number }) => <main data-max-width={maxWidth}>{children}</main>, Chips: () => null, SearchField: () => null, StatusBadge: () => <span>Chờ xác nhận</span>, EmptyState: () => null,
   ProductPicture: ({ imageUrl }: { imageUrl?: string }) => imageUrl ? <img src={imageUrl} alt="Sản phẩm" /> : <span>Chưa có ảnh</span>,
 }));

@@ -6,7 +6,7 @@ export const colors = {
   amber: '#8B590B', amberSoft: '#FFF4DA', blue: '#345A9B', blueSoft: '#EDF2FB',
 };
 export const sectionHeading = { accessibilityRole: 'header' as const, ...(Platform.OS === 'web' ? { 'aria-level': 2 } : {}) };
-export const money = (value: number) => `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(value)} ₫`;
+export const money = (value: number) => `${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 2 }).format(value)} ₫`;
 export const dateTime = (value: string) => new Intl.DateTimeFormat('vi-VN', {
   day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh',
 }).format(new Date(value));

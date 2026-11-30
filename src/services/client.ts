@@ -129,8 +129,8 @@ export class SellerApi {
     return tracked;
   }
 
-  private async request(path: string, method: string, body?: unknown): Promise<unknown> {
-    if (publicAuthPaths.has(path.split('?')[0])) return this.send(path, method, body);
+  private async request(path: string, method: string, body?: unknown, idempotencyKey?: string): Promise<unknown> {
+    if (publicAuthPaths.has(path.split('?')[0])) return this.send(path, method, body, idempotencyKey);
     const generation = this.generation;
     try { await this.ensureFreshSession(); }
     catch (error) {
@@ -140,14 +140,14 @@ export class SellerApi {
     }
     this.assertGeneration(generation);
     const token = this.token;
-    try { return await this.send(path, method, body); }
+    try { return await this.send(path, method, body, idempotencyKey); }
     catch (error) {
       this.assertGeneration(generation);
       if (!(error instanceof ApiError) || error.status !== 401 || !this.user) throw error;
       // A slower request may fail after a parallel request already renewed.
       if (token === this.token) await this.renew();
       this.assertGeneration(generation);
-      try { return await this.send(path, method, body); }
+      try { return await this.send(path, method, body, idempotencyKey); }
       catch (retryError) {
         if (generation === this.generation && retryError instanceof ApiError && retryError.status === 401) this.expire();
         throw retryError;
@@ -155,13 +155,14 @@ export class SellerApi {
     }
   }
 
-  private async send(path: string, method: string, body?: unknown): Promise<unknown> {
+  private async send(path: string, method: string, body?: unknown, idempotencyKey?: string): Promise<unknown> {
     const generation = this.generation;
     const controller = new AbortController();
     const verificationUpload = method === 'POST' && /^\/seller\/stores\/[^/]+\/verifications$/.test(path);
     const timer = setTimeout(() => controller.abort(), verificationUpload ? 120000 : 15000);
     try {
       const headers: Record<string, string> = { Accept: 'application/json', 'Content-Type': 'application/json' };
+      if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
       const multipart = typeof FormData !== 'undefined' && body instanceof FormData;
       if (multipart) delete headers['Content-Type'];
       if (this.token) headers.Authorization = `Bearer ${this.token}`;
@@ -191,7 +192,7 @@ export class SellerApi {
   }
 
   get(path: string) { return this.request(path, 'GET'); }
-  post(path: string, input: unknown) { return this.request(path, 'POST', input); }
+  post(path: string, input: unknown, idempotencyKey?: string) { return this.request(path, 'POST', input, idempotencyKey); }
   put(path: string, input: unknown) { return this.request(path, 'PUT', input); }
 
   submitVerification(storeId: string, form: FormData) {

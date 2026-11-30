@@ -6,7 +6,8 @@ import OrderDetailScreen from '../src/screens/OrderDetailScreen';
 const state = vi.hoisted(() => ({ result: {} as Record<string, unknown>, load: vi.fn(), retry: vi.fn(), advance: vi.fn(), canUpdateOrders: true, press: undefined as undefined | (() => Promise<void>) }));
 function Container({ children }: { children?: React.ReactNode }) { return <div>{children}</div>; }
 vi.mock('react-native', () => ({ Platform: { OS: 'web' }, ActivityIndicator: () => null, Text: Container, View: Container, StyleSheet: { create: (styles: unknown) => styles } }));
-vi.mock('expo-router', () => ({ useLocalSearchParams: () => ({ id: ['order-id'] }) }));
+vi.mock('expo-router', () => ({ useLocalSearchParams: () => ({ id: ['order-id'] }), useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('../src/features/use-shop-finance', () => ({ useShopFinance: () => ({}) }));
 vi.mock('../src/features/store', () => ({ useSeller: () => ({ shop: { id: 'selected-store' }, canWrite: false, canUpdateOrders: state.canUpdateOrders, advanceOrder: state.advance, orders: [{ id: 'order-id', note: 'Stale cached note' }] }) }));
 vi.mock('../src/features/use-order-detail', () => ({ useOrderDetail: (...args: unknown[]) => { state.load(...args); return { ...state.result, retry: state.retry }; } }));
 vi.mock('../src/components/ui', () => ({ Page: ({ children, headerAction }: { children?: React.ReactNode; headerAction?: React.ReactNode }) => <div><header>{headerAction}</header>{children}</div>, Card: Container, Button: ({ title, onPress }: { title: string; onPress: () => Promise<void> }) => { state.press = onPress; return <button>{title}</button>; } }));
@@ -75,10 +76,12 @@ it('ignores a second submission while the first request is pending', async () =>
   await first;
 });
 
-it('offers cancellation only for an unpaid pending order', () => {
-  state.result = { order: { id: 'order-id', status: 'pending', paymentStatus: 'UNPAID' } };
-  expect(renderToStaticMarkup(<OrderDetailScreen />)).toContain('Hủy đơn hàng');
-  for (const [status, paymentStatus] of [['ready_to_ship', 'UNPAID'], ['shipping', 'UNPAID'], ['pending', 'PAID']]) {
+it('offers cancellation for unpaid or paid pending orders and hides ineligible states', () => {
+  for (const paymentStatus of ['UNPAID', 'PAID']) {
+    state.result = { order: { id: 'order-id', status: 'pending', paymentStatus } };
+    expect(renderToStaticMarkup(<OrderDetailScreen />)).toContain('Hủy đơn hàng');
+  }
+  for (const [status, paymentStatus] of [['ready_to_ship', 'UNPAID'], ['shipping', 'PAID'], ['pending', 'REFUNDED'], ['pending', 'PARTIALLY_REFUNDED']]) {
     state.result = { order: { id: 'order-id', status, paymentStatus } };
     expect(renderToStaticMarkup(<OrderDetailScreen />)).not.toContain('Hủy đơn hàng');
   }

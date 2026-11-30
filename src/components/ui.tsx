@@ -86,7 +86,7 @@ export function Chips<T extends string>({ options, value, onChange, compact = fa
 }
 
 export function StatusBadge({ status, compact = false }: { status: OrderStatus; compact?: boolean }) {
-  const tone = status === 'completed' ? [colors.greenSoft, colors.green] : status === 'shipping' ? [colors.blueSoft, colors.blue] : status === 'cancelled' ? [colors.background, colors.muted] : [colors.amberSoft, colors.amber];
+  const tone = (status === 'completed' || status === 'delivered') ? [colors.greenSoft, colors.green] : status === 'shipping' ? [colors.blueSoft, colors.blue] : status === 'cancelled' ? [colors.background, colors.muted] : [colors.amberSoft, colors.amber];
   return <View style={[styles.badge, compact && { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 }, { backgroundColor: tone[0] }]}><Text style={{ color: tone[1], fontSize: compact ? 10 : 11, lineHeight: 16, fontWeight: '600' }}>{statusLabels[status]}</Text></View>;
 }
 

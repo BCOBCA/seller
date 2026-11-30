@@ -14,11 +14,11 @@ export function MobileNavigation() {
   const pathname = usePathname();
   const { hasUnreadNotifications } = useSeller();
   if (width >= DESKTOP_HEADER_WIDTH) return null;
-  const settingsActive = pathname === '/settings' || pathname === '/warehouse-addresses';
+  const settingsActive = pathname === '/settings' || pathname === '/warehouse-addresses' || pathname === '/wallet' || pathname === '/withdrawals';
   const notificationsActive = pathname === '/notifications';
   return <View role="navigation" accessibilityLabel="Điều hướng Seller trên di động" style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 8) }]}>
     {sellerTabs.map(({ href, title, Icon, detailPrefix }) => {
-      const active = pathname === href || (!!detailPrefix && pathname.startsWith(detailPrefix)) || (href === '/products' && pathname === '/reviews');
+      const active = pathname === href || (!!detailPrefix && pathname.startsWith(detailPrefix)) || (href === '/products' && pathname === '/reviews') || (href === '/orders' && (pathname === '/return-requests' || pathname.startsWith('/return-request/')));
       return <Link key={href} href={href} asChild aria-current={active ? 'page' : undefined}>
         <Pressable accessibilityRole="link" accessibilityLabel={title} style={StyleSheet.flatten([styles.tab, active && styles.active])}>
           <Icon size={22} color={active ? colors.primaryInk : colors.muted} strokeWidth={1.7} />

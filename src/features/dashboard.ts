@@ -23,7 +23,7 @@ export function dashboardData(orders: Order[], selection: 7 | 30 | DateRange, no
   for (const order of orders) {
     const time = Date.parse(order.createdAt);
     if (time < previousStart || time >= end || !Number.isFinite(time)) continue;
-    const revenue = order.status === 'completed' ? Math.max(0, (order.subtotal ?? merchandiseTotal(order)) - (order.discount ?? 0)) : 0;
+    const revenue = (order.status === 'completed' || order.status === 'delivered') ? Math.max(0, (order.subtotal ?? merchandiseTotal(order)) - (order.discount ?? 0)) : 0;
     if (time < start) { previousRevenue += revenue; continue; }
     current.push(order);
     const index = Math.floor((time - start) / dayMs);
@@ -37,12 +37,12 @@ export function dashboardData(orders: Order[], selection: 7 | 30 | DateRange, no
       { key: 'pending', label: 'Chờ xác nhận', count: current.filter(order => order.status === 'pending').length },
       { key: 'ready_to_ship', label: 'Đang xử lý', count: current.filter(order => order.status === 'ready_to_ship').length },
       { key: 'shipping', label: 'Đang giao', count: current.filter(order => order.status === 'shipping').length },
-      { key: 'completed', label: 'Hoàn thành', count: current.filter(order => order.status === 'completed').length },
-      { key: 'returned', label: 'Đã hủy / hoàn', count: current.filter(order => order.status === 'cancelled' || order.status === 'refunded').length },
+      { key: 'completed', label: 'Hoàn thành', count: current.filter(order => (order.status === 'completed' || order.status === 'delivered')).length },
+      { key: 'returned', label: 'Đã hủy / hoàn', count: current.filter(order => order.status === 'cancelled' || order.status === 'refunded' || order.status === 'returned').length },
     ] satisfies DashboardStatus[],
     shipping: current.filter(order => order.status === 'shipping').length,
-    completed: current.filter(order => order.status === 'completed').length,
-    returned: current.filter(order => order.status === 'cancelled' || order.status === 'refunded').length,
+    completed: current.filter(order => (order.status === 'completed' || order.status === 'delivered')).length,
+    returned: current.filter(order => order.status === 'cancelled' || order.status === 'refunded' || order.status === 'returned').length,
     change: previousRevenue ? (revenue - previousRevenue) / previousRevenue * 100 : revenue ? null : 0,
   };
 }

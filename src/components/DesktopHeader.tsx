@@ -9,7 +9,7 @@ import { colors } from '../theme';
 export function DesktopHeader() {
   const { width } = useWindowDimensions();
   const pathname = usePathname();
-  const settingsActive = pathname === '/settings' || pathname === '/warehouse-addresses';
+  const settingsActive = pathname === '/settings' || pathname === '/warehouse-addresses' || pathname === '/wallet' || pathname === '/withdrawals';
   if (width < DESKTOP_HEADER_WIDTH) return null;
 
   return (
@@ -28,7 +28,7 @@ export function DesktopHeader() {
         </Link>
         <View role="navigation" accessibilityLabel="Điều hướng Seller" style={styles.navigation}>
           {sellerTabs.map(({ href, title, Icon, detailPrefix }) => {
-            const active = pathname === href || (!!detailPrefix && pathname.startsWith(detailPrefix)) || (href === '/products' && pathname === '/reviews');
+            const active = pathname === href || (!!detailPrefix && pathname.startsWith(detailPrefix)) || (href === '/products' && pathname === '/reviews') || (href === '/orders' && (pathname === '/return-requests' || pathname.startsWith('/return-request/')));
             return (
               <Link key={href} href={href} asChild aria-current={active ? 'page' : undefined}>
                 <Pressable accessibilityRole="link" accessibilityLabel={title} style={StyleSheet.flatten([styles.tab, active && styles.activeTab])}>

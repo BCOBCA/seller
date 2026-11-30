@@ -7,6 +7,18 @@ const deferred = <T,>() => { let resolve!: (value: T) => void; const promise = n
 afterEach(() => vi.useRealTimers());
 
 describe('seller session renewal', () => {
+  it('preserves the withdrawal idempotency key after token renewal', async () => {
+    const seen: string[] = [];
+    const api = new SellerApi('http://localhost/api', async (url,init) => {
+      if (url.endsWith('/auth/login')) return reply(session());
+      if (url.endsWith('/auth/refresh')) return reply(session('renewed'));
+      seen.push(new Headers(init?.headers).get('Idempotency-Key') ?? '');
+      return new Headers(init?.headers).get('Authorization') === 'Bearer initial' ? new Response(null,{status:401}) : reply({id:'withdrawal'});
+    });
+    await api.login('seller','password');
+    await expect(api.post('/seller/stores/shop/withdrawals',{amount:50000},'same-key')).resolves.toEqual({id:'withdrawal'});
+    expect(seen).toEqual(['same-key','same-key']);
+  });
   it.each(['Seller', 'Admin', 'SuperAdmin'])('supports a single %s role and keeps store access after renewal', async role => {
     const api = new SellerApi('http://localhost/api', async url => {
       if (url.endsWith('/auth/login')) return reply({ ...session('initial', 'owner', new Date(Date.now() - 1000).toISOString()), user: { id: 'owner', fullName: 'Seller', roles: [role] } });

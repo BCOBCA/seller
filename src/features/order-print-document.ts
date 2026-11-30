@@ -17,7 +17,7 @@ export function orderPrintData(order: OrderDetail) {
   const voided = order.status === 'cancelled' || order.status === 'refunded';
   const shipment = order.shipments.find(s => s.trackingCode.trim() && !['cancel', 'cancelled', 'returned'].includes(s.status.toLowerCase()));
   const barcodeValue = shipment?.trackingCode || order.code || order.id;
-  const settled = voided || order.status === 'completed' || ['PAID', 'REFUNDED', 'CANCELLED'].includes(order.paymentStatus);
+  const settled = voided || order.status === 'completed' || ['PAID', 'PARTIALLY_REFUNDED', 'REFUNDED', 'CANCELLED'].includes(order.paymentStatus);
   const codAmount = settled ? 0 : !order.paymentMethod ? null : order.paymentMethod !== 'COD' ? 0 : ['UNPAID', 'PENDING'].includes(order.paymentStatus) ? order.total ?? null : null;
   return { voided, shipment, barcodeValue, barcodeLabel: shipment ? 'Mã vận đơn' : 'Mã đơn hàng', codAmount };
 }
