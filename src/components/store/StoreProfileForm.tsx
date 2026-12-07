@@ -25,4 +25,4 @@ export function StoreProfileForm({ state, tab }: { state: StoreProfileState; tab
   </View>;
 }
 
-const styles = StyleSheet.create({ group: { gap: 16 }, fields: { gap: 16, marginTop: 8 }, row: { flexDirection: 'row', gap: 16 }, stacked: { flexDirection: 'column' }, field: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, gap: 6 }, invalid: { borderColor: '#C63834' }, setting: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, borderBottomWidth: 1, borderBottomColor: '#EEF0F5' }, settingLabel: { flex: 1 } });
+const styles = StyleSheet.create({ group: { gap: 12 }, fields: { gap: 12, marginTop: 8 }, row: { flexDirection: 'row', gap: 12 }, stacked: { flexDirection: 'column' }, field: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0, gap: 6 }, invalid: { borderColor: '#C63834' }, setting: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 54, borderBottomWidth: 1, borderBottomColor: '#EEF0F5' }, settingLabel: { flex: 1 } });

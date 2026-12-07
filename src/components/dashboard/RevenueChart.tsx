@@ -63,8 +63,8 @@ export function StatusChart({ statuses, onSelect }: { statuses: OrderStatus[]; o
   </View>{total === 0 && <Text style={styles.chartNote}>Chưa có đơn hàng trong kỳ đã chọn.</Text>}</DashboardPanel>;
 }
 const styles = StyleSheet.create({
-  chart: { width: '100%', minHeight: 202 },
-  tooltip: { position: 'absolute', backgroundColor: '#E71929', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7, boxShadow: '0px 4px 10px rgba(218, 20, 42, 0.14)' },
+  chart: { width: '100%', minHeight: 182 },
+  tooltip: { position: 'absolute', backgroundColor: '#E71929', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 7, boxShadow: '0px 4px 10px rgba(218, 20, 42, 0.14)' },
   tooltipDate: { color: '#FFFFFF', fontSize: 10, fontWeight: '600', marginBottom: 3 },
   tooltipText: { color: '#FFFFFF', fontSize: 10, lineHeight: 14 },
   chartFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -75,12 +75,12 @@ const styles = StyleSheet.create({
   chartNote: { fontSize: 10, lineHeight: 15, color: '#8A8994', marginTop: 4 },
   chartNavigation: { flexDirection: 'row' },
   arrow: { width: 44, height: 44, justifyContent: 'center', alignItems: 'center' },
-  emptyChart: { position: 'absolute', left: 42, right: 35, top: 62, alignItems: 'center', padding: 16 },
-  emptyText: { fontSize: 12, color: '#8A8994', textAlign: 'center', lineHeight: 20 },
-  statusBody: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', columnGap: 10, rowGap: 10, paddingVertical: 14, minHeight: 207 },
+  emptyChart: { position: 'absolute', left: 42, right: 35, top: 62, alignItems: 'center', padding: 12 },
+  emptyText: { fontSize: 12, color: '#8A8994', textAlign: 'center', lineHeight: 19 },
+  statusBody: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', columnGap: 8, rowGap: 8, paddingVertical: 12, minHeight: 186 },
   donut: { width: 142, height: 142 },
   donutCenter: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, justifyContent: 'center', alignItems: 'center' },
-  total: { fontSize: 24, fontWeight: '800', color: '#191A20' },
+  total: { fontSize: 22, fontWeight: '800', color: '#191A20' },
   donutCaption: { fontSize: 11, color: '#696975', marginTop: 3 },
   statusLegend: { flex: 1, minWidth: 147, gap: 5 },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 44 },

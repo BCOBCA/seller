@@ -43,7 +43,7 @@ export function MobileNavigation() {
 
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', flexShrink: 0, paddingTop: 4, paddingHorizontal: 4, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surface },
-  tab: { flex: 1, minWidth: 0, minHeight: 60, alignItems: 'center', justifyContent: 'center', gap: 5 },
+  tab: { flex: 1, minWidth: 0, minHeight: 54, alignItems: 'center', justifyContent: 'center', gap: 5 },
   label: { fontSize: 10, lineHeight: 14, fontWeight: '600', textAlign: 'center', color: colors.muted },
   active: { backgroundColor: colors.primarySoft }, activeLabel: { color: colors.primaryInk },
 });

@@ -20,7 +20,7 @@ export function TopProducts({ products, style }: { products: BestSellingProduct[
 }
 const styles = StyleSheet.create({
   panel: { minHeight: 340 },
-  row: { minHeight: 62, flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 7 },
+  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 7 },
   rank: { width: 21, height: 24, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
   rankText: { fontSize: 11, fontWeight: '700' },
   info: { flex: 1, minWidth: 0, gap: 5 },

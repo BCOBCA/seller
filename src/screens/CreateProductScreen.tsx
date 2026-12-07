@@ -92,9 +92,9 @@ function CreateProductForm() {
 }
 
 const styles = StyleSheet.create({
-  inputGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 }, choice: { flexBasis: 240, flexGrow: 1, minWidth: 0, gap: 6 },
-  field: { gap: 6 }, dimensions: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 }, dimension: { flexBasis: 140, flexGrow: 1, minWidth: 0 },
-  photoGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 }, imageRow: { flexBasis: 174, flexGrow: 1, maxWidth: 210, minWidth: 0, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  actions: { gap: 12 }, actionsWide: { flexDirection: 'row-reverse', justifyContent: 'flex-start' }, primaryAction: { width: 220 }, cancelAction: { width: 120 },
+  inputGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 }, choice: { flexBasis: 240, flexGrow: 1, minWidth: 0, gap: 6 },
+  field: { gap: 6 }, dimensions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 }, dimension: { flexBasis: 140, flexGrow: 1, minWidth: 0 },
+  photoGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 }, imageRow: { flexBasis: 174, flexGrow: 1, maxWidth: 210, minWidth: 0, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  actions: { gap: 10 }, actionsWide: { flexDirection: 'row-reverse', justifyContent: 'flex-start' }, primaryAction: { width: 220 }, cancelAction: { width: 120 },
   remove: { minHeight: 44, width: 44, alignItems: 'center', justifyContent: 'center' }, statusText: { flex: 1, gap: 4 },
 });

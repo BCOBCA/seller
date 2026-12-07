@@ -14,7 +14,7 @@ export function ProductDetailGallery({ product }: { product: ProductDetail }) {
   const [index, setIndex] = useState(0);
   const images = product.imageUrls.length ? product.imageUrls : product.imageUrl ? [product.imageUrl] : [];
   const current = Math.min(index, Math.max(0, images.length - 1));
-  return <View style={{ gap: 10, minWidth: 0 }}>
+  return <View style={{ gap: 8, minWidth: 0 }}>
     <View style={styles.preview}>
       {images.length ? <Image accessibilityLabel={`Ảnh ${current + 1} của ${product.name}`} source={source(images[current])} resizeMode="contain" style={{ width: '100%', height: '100%' }} /> : <ProductPicture art={product.art} size={120} />}
       {!!images.length && <Text style={styles.counter}>{current + 1}/{images.length}</Text>}

@@ -70,14 +70,14 @@ export function WarehouseAddressPanel({ state, kind, onEditingChange }: {
 
 const styles = StyleSheet.create({
   iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }, flex: { flex: 1 },
-  empty: { alignItems: 'center', gap: 12, paddingVertical: 24, paddingHorizontal: 12 }, centered: { textAlign: 'center' },
-  scrim: { flex: 1, backgroundColor: '#10182866', alignItems: 'center', justifyContent: 'center', padding: 16 },
+  empty: { alignItems: 'center', gap: 10, paddingVertical: 20, paddingHorizontal: 10 }, centered: { textAlign: 'center' },
+  scrim: { flex: 1, backgroundColor: '#10182866', alignItems: 'center', justifyContent: 'center', padding: 12 },
   dialog: { width: '100%', maxWidth: 640, maxHeight: '90%', backgroundColor: colors.surface, borderRadius: 12, overflow: 'hidden' },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderBottomWidth: 1, borderColor: colors.border },
-  body: { padding: 16, gap: 16 }, options: { gap: 10 },
-  option: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: 14, borderWidth: 1, borderColor: colors.border, borderRadius: 8, minHeight: 64 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderBottomWidth: 1, borderColor: colors.border },
+  body: { padding: 12, gap: 12 }, options: { gap: 8 },
+  option: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 8, minHeight: 58 },
   chosen: { borderColor: colors.primary, backgroundColor: colors.primarySoft }, optionContent: { flex: 1, minWidth: 0, gap: 6 },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   radioChosen: { borderColor: colors.primary, backgroundColor: colors.primary },
-  footer: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, padding: 16, borderTopWidth: 1, borderColor: colors.border }, footerAction: { flex: 1, minWidth: 120 },
+  footer: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, padding: 12, borderTopWidth: 1, borderColor: colors.border }, footerAction: { flex: 1, minWidth: 120 },
 });

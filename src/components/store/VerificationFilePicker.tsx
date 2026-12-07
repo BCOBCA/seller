@@ -47,7 +47,7 @@ export function VerificationFilePicker({ label, file, onChange, disabled = false
 
 const styles = StyleSheet.create({
   wrapper: { flex: 1, minWidth: 0, gap: 5 },
-  dropzone: { width: '100%', minHeight: 80, borderWidth: 1, borderStyle: 'dashed', borderColor: '#AEB5C7', borderRadius: 11, alignItems: 'center', justifyContent: 'center', gap: 7, padding: 12, backgroundColor: '#FDFDFF' },
+  dropzone: { width: '100%', minHeight: 72, borderWidth: 1, borderStyle: 'dashed', borderColor: '#AEB5C7', borderRadius: 11, alignItems: 'center', justifyContent: 'center', gap: 7, padding: 10, backgroundColor: '#FDFDFF' },
   dragging: { borderColor: '#EC1428', backgroundColor: '#FFF0F2' }, hasFile: { borderColor: '#9ACBA9', backgroundColor: '#F8FCF9' }, pressed: { opacity: .7 },
   prompt: { fontSize: 11, lineHeight: 17, color: '#586175', textAlign: 'center' }, link: { color: '#E51629', fontWeight: '700' },
   selected: { flexDirection: 'row', alignItems: 'center', gap: 9, width: '100%' }, fileInfo: { flex: 1, minWidth: 0, gap: 4 }, fileName: { color: '#283142', fontSize: 12, fontWeight: '600' }, meta: { color: '#647164', fontSize: 10 }, thumbnail: { width: 42, height: 42, borderRadius: 5 },

@@ -18,7 +18,7 @@ export function HeaderNotifications() {
 }
 
 const styles = StyleSheet.create({
-  trigger: { flex: 1, maxWidth: 104, minWidth: 80, height: 48, paddingHorizontal: 8, borderRadius: 8, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  trigger: { flex: 1, maxWidth: 104, minWidth: 80, height: 44, paddingHorizontal: 8, borderRadius: 8, alignItems: 'center', justifyContent: 'center', gap: 4 },
   active: { backgroundColor: '#FFFFFF24' },
   triggerLabel: { fontSize: 12, lineHeight: 16, fontWeight: '600', color: colors.surface, textAlign: 'center' },
 });

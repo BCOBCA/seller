@@ -83,7 +83,7 @@ function VoucherForm({ storeId, edit, copy, initial }: { storeId: string; edit: 
     {textField('perUserLimit', 'Số lượt tối đa mỗi người *', 'Nhập số nguyên dương, không vượt tổng lượt. Ví dụ: 1 = mỗi khách được dùng một lần.', 'Ví dụ: 1')}
     <Text style={ui.title}>Phạm vi áp dụng</Text>
     <View style={{ height: 44 }}><Chips compact options={[{ key: 'all', label: 'Toàn shop' }, { key: 'selected', label: 'Sản phẩm được chọn' }]} value={draft.selectedProducts ? 'selected' : 'all'} onChange={value => update('selectedProducts', value === 'selected')} /></View>
-    {draft.selectedProducts && <View style={{ gap: 10 }}>
+    {draft.selectedProducts && <View style={{ gap: 8 }}>
       <SearchField value={search} onChangeText={setSearch} placeholder="Tìm sản phẩm đang bán trong shop" />
       <Text style={ui.small}>Đã chọn {draft.productIds.length}/100 sản phẩm</Text>
       {!!errors.productIds && <Text accessibilityRole="alert" style={ui.error}>{errors.productIds}</Text>}

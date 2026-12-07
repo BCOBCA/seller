@@ -9,7 +9,7 @@ export function SellerGate({ children }: { children: React.ReactNode }) {
   const seller = useSeller();
   if (seller.phase === 'signed_out') return <AuthScreen />;
   if (seller.phase === 'ready') return <>{children}</>;
-  return <View style={[ui.page, { alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
+  return <View style={[ui.page, { alignItems: 'center', justifyContent: 'center', padding: 20 }]}>
     <Card style={{ width: '100%', maxWidth: 440 }}>
       {seller.phase === 'loading' || seller.phase === 'restoring' ? <><ActivityIndicator color={colors.primary} /><Text style={[ui.body, { textAlign: 'center' }]}>{seller.phase === 'restoring' ? 'Đang khôi phục phiên đăng nhập…' : 'Đang tải dữ liệu cửa hàng từ BE…'}</Text></>
         : <><Text accessibilityRole="header" style={ui.title}>{seller.phase === 'empty' ? 'Chưa có cửa hàng' : 'Chưa tải được dữ liệu'}</Text>

@@ -52,11 +52,11 @@ function StoreBranchList({ state, onEditingChange }: Omit<Props, 'kind'>) {
 }
 
 const styles = StyleSheet.create({
-  iconButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }, empty: { alignItems: 'center', padding: 32, gap: 16 },
+  iconButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }, empty: { alignItems: 'center', padding: 28, gap: 12 },
   branch: { position: 'relative' }, branchMenuOpen: { zIndex: 10 },
   menu: { position: 'absolute', top: '50%', right: 13, zIndex: 1, elevation: 8, width: 280, maxWidth: '100%', boxShadow: '0 8px 24px rgba(35,39,65,.12)', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 4, marginTop: 32, gap: 2 },
   menuAbove: { top: 'auto', bottom: '50%', marginTop: 0, marginBottom: 20 },
   mobileMenu: { top: '100%', marginTop: -9 },
   mobileMenuAbove: { top: 'auto', bottom: 61, marginBottom: 0 },
-  menuItem: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, borderRadius: 7 }, menuText: { flex: 1, fontSize: 12, color: colors.text, lineHeight: 18 }, activeItem: { backgroundColor: colors.primarySoft }, activeText: { color: colors.primaryInk, fontWeight: '600' }, pressed: { opacity: .65 }, error: { gap: 12, marginTop: 12 },
+  menuItem: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 10, borderRadius: 7 }, menuText: { flex: 1, fontSize: 12, color: colors.text, lineHeight: 17 }, activeItem: { backgroundColor: colors.primarySoft }, activeText: { color: colors.primaryInk, fontWeight: '600' }, pressed: { opacity: .65 }, error: { gap: 10, marginTop: 12 },
 });

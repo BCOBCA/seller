@@ -61,8 +61,8 @@ export default function OrderDetailScreen() {
     {canCancel && cancellationOpen && <CancelOrderForm key={key} busy={visibleFeedback?.pending} error={visibleFeedback?.error} onDismiss={() => { if (!visibleFeedback?.pending) setCancellationOpen(false); }} onSubmit={reason => { void advance('cancelled', reason); }} />}
     {visibleFeedback?.error && !(canCancel && cancellationOpen) && <Text accessibilityRole="alert" style={ui.error}>{visibleFeedback.error}</Text>}
     {visibleFeedback?.success && <Text accessibilityLiveRegion="polite" style={ui.small}>Đã cập nhật trạng thái đơn hàng.</Text>}
-    {state.loading ? <Card style={{ padding: 12, gap: 8, borderRadius: 8 }}><ActivityIndicator color={colors.primary} /><Text style={ui.small}>Đang tải chi tiết đơn hàng…</Text></Card>
+    {state.loading ? <Card style={{ padding: 10, gap: 8, borderRadius: 8 }}><ActivityIndicator color={colors.primary} /><Text style={ui.small}>Đang tải chi tiết đơn hàng…</Text></Card>
       : state.order ? <OrderDetailView order={state.order} />
-        : <Card style={{ padding: 12, gap: 8, borderRadius: 8 }}><Text style={ui.title}>{state.status === 404 ? 'Không tìm thấy đơn hàng' : 'Chưa tải được đơn hàng'}</Text><Text accessibilityRole="alert" style={ui.error}>{state.error ?? 'Vui lòng chọn đơn hàng của cửa hàng.'}</Text><Button compact title="Thử lại" secondary onPress={state.retry} /></Card>}
+        : <Card style={{ padding: 10, gap: 8, borderRadius: 8 }}><Text style={ui.title}>{state.status === 404 ? 'Không tìm thấy đơn hàng' : 'Chưa tải được đơn hàng'}</Text><Text accessibilityRole="alert" style={ui.error}>{state.error ?? 'Vui lòng chọn đơn hàng của cửa hàng.'}</Text><Button compact title="Thử lại" secondary onPress={state.retry} /></Card>}
   </Page>;
 }

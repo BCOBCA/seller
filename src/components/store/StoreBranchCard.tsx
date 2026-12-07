@@ -33,18 +33,18 @@ export function StoreBranchCard({ branch, disabled = false, onEdit, onMore, expa
 }
 
 const styles = StyleSheet.create({
-  card: { position: 'relative', flexDirection: 'row', alignItems: 'center', gap: 16, borderWidth: 1, borderColor: '#E4E5EC', borderRadius: 12, backgroundColor: colors.surface, minHeight: 96, padding: 12, marginTop: 12, overflow: 'hidden' },
+  card: { position: 'relative', flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderColor: '#E4E5EC', borderRadius: 12, backgroundColor: colors.surface, minHeight: 86, padding: 10, marginTop: 12, overflow: 'hidden' },
   main: { borderColor: '#FFB2BA', backgroundColor: '#FFF7F7' },
   storeIcon: { width: 52, height: 52, borderRadius: 14, backgroundColor: '#F1F1F5', alignItems: 'center', justifyContent: 'center' },
   mainIcon: { backgroundColor: '#FDE7E9' },
   content: { flex: 1, minWidth: 0, gap: 4, zIndex: 1 },
-  heading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginBottom: 2 },
-  name: { color: '#11121B', fontSize: 14, lineHeight: 20, fontWeight: '700', flexShrink: 1 },
+  heading: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 2 },
+  name: { color: '#11121B', fontSize: 13, lineHeight: 19, fontWeight: '700', flexShrink: 1 },
   badge: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 20, backgroundColor: '#FFDFE2' },
   badgeText: { fontSize: 11, lineHeight: 16, fontWeight: '700', color: '#DE1425' },
   detail: { flexDirection: 'row', alignItems: 'flex-start', gap: 7 },
   detailIcon: { width: 22, height: 22, borderRadius: 11, backgroundColor: '#FFF0F1', alignItems: 'center', justifyContent: 'center' },
-  detailText: { flex: 1, color: '#252632', fontSize: 12, lineHeight: 21 },
+  detailText: { flex: 1, color: '#252632', fontSize: 12, lineHeight: 20 },
   status: { fontSize: 12, color: colors.muted },
   roles: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
   roleBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, backgroundColor: colors.primarySoft },
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   action: { width: 44, height: 44, borderRadius: 11, borderWidth: 1, borderColor: '#E2E4ED', backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' },
   actionOpen: { borderColor: '#FFB2BA', backgroundColor: '#FFF0F1' },
   pressed: { opacity: .65 }, inactive: { opacity: .55 }, unavailable: { opacity: .65 },
-  mobile: { gap: 12, padding: 12, alignItems: 'flex-start', flexWrap: 'wrap' },
+  mobile: { gap: 10, padding: 10, alignItems: 'flex-start', flexWrap: 'wrap' },
   mobileIcon: { width: 46, height: 46, borderRadius: 13 },
   mobileActions: { width: '100%', justifyContent: 'flex-end', paddingTop: 2 },
 });

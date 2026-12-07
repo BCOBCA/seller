@@ -33,6 +33,6 @@ export function StoreImageField({ label, value, onChange, editable, cover = fals
 
 const styles = StyleSheet.create({
   unframed: { borderWidth: 0, borderRadius: 0, backgroundColor: 'transparent' },
-  field: { flex: 1, gap: 10 }, preview: { width: 120, height: 120, borderWidth: 1, borderColor: colors.border, borderRadius: 12, overflow: 'hidden', backgroundColor: '#F7F7FA', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  cover: { width: '100%', height: 120 }, image: { width: '100%', height: '100%' }, upload: { minHeight: 44, paddingHorizontal: 14, borderRadius: 8, backgroundColor: colors.primarySoft, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8 }, uploadText: { color: colors.primaryInk, fontSize: 12, fontWeight: '600' },
+  field: { flex: 1, gap: 8 }, preview: { width: 120, height: 120, borderWidth: 1, borderColor: colors.border, borderRadius: 12, overflow: 'hidden', backgroundColor: '#F7F7FA', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  cover: { width: '100%', height: 120 }, image: { width: '100%', height: '100%' }, upload: { minHeight: 44, paddingHorizontal: 12, borderRadius: 8, backgroundColor: colors.primarySoft, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 8 }, uploadText: { color: colors.primaryInk, fontSize: 12, fontWeight: '600' },
 });

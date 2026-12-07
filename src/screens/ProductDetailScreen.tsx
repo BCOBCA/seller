@@ -39,16 +39,16 @@ function ProductDetailView({ product, storeId, onSaved, onReload }: { product: P
   const metrics = [{ label: 'Danh mục', value: product.category, Icon: Tag }, { label: 'Phân loại', value: String(product.variants.length), Icon: Layers }, { label: 'Có thể bán', value: product.stock.toLocaleString('vi-VN'), Icon: Boxes }].filter(row => row.value);
   return <><View style={[styles.layout, wide && { flexDirection: 'row', alignItems: 'flex-start' }]}>
     <View style={[styles.main, wide && { flex: 1 }]}>
-      <Card><View style={{ flexDirection: width >= 900 ? 'row' : 'column', gap: 22 }}>
-        <View style={{ gap: 10, minWidth: 0, width: PRODUCT_GALLERY_WIDTH, maxWidth: '100%' }}><ProductDetailGallery product={product} />{editButton('images', 'Sửa ảnh sản phẩm')}</View>
-        <View style={[{ minWidth: 0, gap: 16 }, width >= 900 && { flex: 1 }]}>
+      <Card><View style={{ flexDirection: width >= 900 ? 'row' : 'column', gap: 18 }}>
+        <View style={{ gap: 8, minWidth: 0, width: PRODUCT_GALLERY_WIDTH, maxWidth: '100%' }}><ProductDetailGallery product={product} />{editButton('images', 'Sửa ảnh sản phẩm')}</View>
+        <View style={[{ minWidth: 0, gap: 12 }, width >= 900 && { flex: 1 }]}>
           <Text style={styles.name}>{product.name}</Text>
           {editButton('basic', 'Sửa thông tin cơ bản')}
           {!!product.sku && <View style={styles.skuRow}><Text selectable style={[ui.small, { flex: 1, minWidth: 0 }]}>Mã sản phẩm: {product.sku}</Text>
             {Platform.OS === 'web' && typeof navigator !== 'undefined' && !!navigator.clipboard && <Pressable accessibilityRole="button" accessibilityLabel="Sao chép mã sản phẩm" onPress={() => void copy()} style={styles.copy}>{copied ? <Check size={16} color={colors.green} /> : <Copy size={16} color={colors.muted} />}</Pressable>}
           </View>}
           {!!copyError && <Text accessibilityRole="alert" style={ui.error}>{copyError}</Text>}
-          <View style={{ borderTopWidth: 1, borderColor: colors.border, paddingTop: 16, gap: 6 }}><Text style={ui.small}>Giá bán</Text><Text style={styles.price}>{product.variants.length > 1 ? 'Từ ' : ''}{money(product.price)}</Text>
+          <View style={{ borderTopWidth: 1, borderColor: colors.border, paddingTop: 12, gap: 6 }}><Text style={ui.small}>Giá bán</Text><Text style={styles.price}>{product.variants.length > 1 ? 'Từ ' : ''}{money(product.price)}</Text>
             {single?.salePrice != null && single.salePrice < single.price && <Text style={{ ...ui.small, textDecorationLine: 'line-through' }}>{money(single.price)}</Text>}
           </View>
           <View style={styles.metrics}>{metrics.map(row => <View key={row.label} style={styles.metric}><row.Icon size={18} color={colors.muted} /><Text style={ui.small}>{row.label}</Text><Text style={ui.label}>{row.value}</Text></View>)}</View>
@@ -57,7 +57,7 @@ function ProductDetailView({ product, storeId, onSaved, onReload }: { product: P
       <ProductDetailContent product={product} onEdit={setEditing} />
     </View>
     <View style={wide ? { width: 260 } : undefined}><Card>
-      <View style={{ gap: 8, padding: 12, borderRadius: 8, backgroundColor: !product.active ? colors.background : product.stock === 0 ? colors.amberSoft : colors.greenSoft }}>
+      <View style={{ gap: 8, padding: 10, borderRadius: 8, backgroundColor: !product.active ? colors.background : product.stock === 0 ? colors.amberSoft : colors.greenSoft }}>
         <Text style={{ ...ui.label, color: tone }}>● {status}</Text><Text style={ui.small}>{!product.active ? 'Sản phẩm đang được tạm ẩn.' : product.stock === 0 ? 'Sản phẩm đã hết tồn kho khả dụng.' : 'Sản phẩm đang mở bán.'}</Text>
       </View>
       {editButton('status', 'Sửa trạng thái hiển thị')}
@@ -69,8 +69,8 @@ function ProductDetailView({ product, storeId, onSaved, onReload }: { product: P
   </>;
 }
 const styles = StyleSheet.create({
-  editButton: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 7, alignSelf: 'flex-start' },
-  layout: { gap: 16 }, main: { gap: 16, minWidth: 0 }, name: { fontSize: 19, lineHeight: 28, fontWeight: '700', color: colors.text }, price: { fontSize: 25, lineHeight: 34, fontWeight: '800', color: colors.primaryInk },
-  skuRow: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.background, paddingHorizontal: 10, borderRadius: 6 }, copy: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  metrics: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, backgroundColor: colors.background, padding: 14, borderRadius: 8 }, metric: { flexBasis: 100, flexGrow: 1, minWidth: 0, gap: 6 },
+  editButton: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 8, borderWidth: 1, borderColor: colors.border, borderRadius: 7, alignSelf: 'flex-start' },
+  layout: { gap: 12 }, main: { gap: 12, minWidth: 0 }, name: { fontSize: 19, lineHeight: 25, fontWeight: '700', color: colors.text }, price: { fontSize: 23, lineHeight: 34, fontWeight: '800', color: colors.primaryInk },
+  skuRow: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.background, paddingHorizontal: 8, borderRadius: 6 }, copy: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  metrics: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, backgroundColor: colors.background, padding: 12, borderRadius: 8 }, metric: { flexBasis: 100, flexGrow: 1, minWidth: 0, gap: 6 },
 });

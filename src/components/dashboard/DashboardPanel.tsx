@@ -10,13 +10,13 @@ export function DashboardPanel({ title, action, children, style }: PropsWithChil
   </View>;
 }
 export const panelStyles = StyleSheet.create({
-  panel: { backgroundColor: '#FFFFFF', borderRadius: 16, paddingHorizontal: 18, paddingTop: 14, paddingBottom: 16, borderWidth: 1, borderColor: '#F0EDF1', boxShadow: '0px 4px 20px rgba(48, 27, 47, 0.035)', minWidth: 0 },
+  panel: { backgroundColor: '#FFFFFF', borderRadius: 16, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 12, borderWidth: 1, borderColor: '#F0EDF1', boxShadow: '0px 4px 20px rgba(48, 27, 47, 0.035)', minWidth: 0 },
   heading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 12, minHeight: 28 },
   headingTitle: { flexDirection: 'row', alignItems: 'center', flexShrink: 1, gap: 7 },
   accent: { width: 3, height: 13, borderRadius: 2, backgroundColor: '#EF2634' },
-  title: { fontSize: 16, fontWeight: '700', color: '#1F2027', flexShrink: 1 },
+  title: { fontSize: 15, fontWeight: '700', color: '#1F2027', flexShrink: 1 },
   action: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44 },
   actionText: { color: '#E51D29', fontSize: 11, fontWeight: '500' },
-  empty: { minHeight: 172, alignItems: 'center', justifyContent: 'center', gap: 10, padding: 20 },
-  emptyText: { color: '#7D7D8A', fontSize: 12, lineHeight: 19, textAlign: 'center' },
+  empty: { minHeight: 155, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 16 },
+  emptyText: { color: '#7D7D8A', fontSize: 12, lineHeight: 18, textAlign: 'center' },
 });

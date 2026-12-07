@@ -48,15 +48,15 @@ export function DesktopHeader() {
 
 const styles = StyleSheet.create({
   header: { backgroundColor: colors.primary },
-  inner: { width: '100%', paddingHorizontal: 16, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 24 },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, flexShrink: 0 },
-  logoFrame: { width: 48, height: 48, borderRadius: 24, overflow: 'hidden' },
+  inner: { width: '100%', paddingHorizontal: 12, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 20 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, flexShrink: 0 },
+  logoFrame: { width: 44, height: 44, borderRadius: 22, overflow: 'hidden' },
   logo: { width: '100%', height: '100%', transform: [{ scale: 1.12 }, { translateY: 0.5 }] },
   brandText: { gap: 3 },
-  name: { fontSize: 16, lineHeight: 22, fontWeight: '700', color: colors.surface },
+  name: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: colors.surface },
   seller: { fontSize: 10, lineHeight: 14, letterSpacing: 1.1, fontWeight: '600', color: colors.surface },
   navigation: { flex: 1, maxWidth: 900, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-evenly', gap: 8 },
-  tab: { flex: 1, maxWidth: 104, minWidth: 80, height: 48, paddingHorizontal: 8, borderRadius: 8, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  tab: { flex: 1, maxWidth: 104, minWidth: 80, height: 44, paddingHorizontal: 8, borderRadius: 8, alignItems: 'center', justifyContent: 'center', gap: 4 },
   activeTab: { backgroundColor: '#FFFFFF24' },
   tabLabel: { fontSize: 12, lineHeight: 16, fontWeight: '600', color: colors.surface, textAlign: 'center' },
 });

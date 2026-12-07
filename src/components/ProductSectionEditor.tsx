@@ -85,7 +85,7 @@ export function ProductSectionEditor({ section, product, storeId, onClose, onSav
           </>}
           {(section === 'variants' || section === 'stock') && <>
             <Text style={ui.small}>{section === 'stock' ? 'Nhập tổng số lượng trong kho. Số lượng đang giữ cho đơn hàng được bảo toàn.' : 'Thêm, xóa hoặc cập nhật phân loại và giá. Thay đổi chỉ được áp dụng khi lưu.'}</Text>
-            {draft.variants.map((row, index) => <View key={row.id} style={{ gap: 12, borderBottomWidth: 1, borderColor: colors.border, paddingBottom: 16 }}>
+            {draft.variants.map((row, index) => <View key={row.id} style={{ gap: 10, borderBottomWidth: 1, borderColor: colors.border, paddingBottom: 12 }}>
               <View style={ui.between}><Text style={[ui.label, { flex: 1 }]}>{row.name || `Phân loại ${index + 1}`}</Text>
                 {section === 'variants' && <Pressable accessibilityRole="button" accessibilityLabel={`Xóa phân loại ${index + 1}`} accessibilityState={{ disabled: !canRemoveVariant(row.id) }}
                   disabled={!canRemoveVariant(row.id)}
@@ -108,4 +108,4 @@ export function ProductSectionEditor({ section, product, storeId, onClose, onSav
     </KeyboardAvoidingView>
   </Modal>;
 }
-const styles = StyleSheet.create({ scrim: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#10182866', padding: 16 }, dialog: { width: '100%', maxWidth: 840, maxHeight: '92%', backgroundColor: colors.surface, borderRadius: 12, overflow: 'hidden' }, header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 12, borderBottomWidth: 1, borderColor: colors.border, gap: 12 }, body: { padding: 18, gap: 16 }, footer: { padding: 16, borderTopWidth: 1, borderColor: colors.border, gap: 10 }, close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }, grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 } });
+const styles = StyleSheet.create({ scrim: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#10182866', padding: 12 }, dialog: { width: '100%', maxWidth: 840, maxHeight: '92%', backgroundColor: colors.surface, borderRadius: 12, overflow: 'hidden' }, header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1, borderColor: colors.border, gap: 10 }, body: { padding: 16, gap: 12 }, footer: { padding: 12, borderTopWidth: 1, borderColor: colors.border, gap: 8 }, close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }, grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 } });

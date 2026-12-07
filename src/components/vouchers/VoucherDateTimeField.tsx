@@ -14,7 +14,7 @@ export function VoucherDateTimeField({ label, value, onChange, disabled, hint }:
   return <View style={{ gap: 6 }}>
     <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
       <View style={{ flex: 1 }}><Field compact label={label} value={displayValue} onChangeText={changeText} editable={!disabled} placeholder="DD/MM/YYYY HH:mm" maxLength={16} autoCapitalize="none" /></View>
-      <Pressable accessibilityRole="button" accessibilityLabel={`Chọn lịch cho ${label.replace(' *', '')}`} accessibilityState={{ disabled: !!disabled, expanded: open }} disabled={disabled} onPress={() => setOpen(true)} style={{ minHeight: 44, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.primarySoft, borderRadius: 8, opacity: disabled ? 0.45 : 1 }}><CalendarDays size={18} color={colors.primaryInk} /><Text style={[ui.label, { color: colors.primaryInk }]}>Chọn lịch</Text></Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={`Chọn lịch cho ${label.replace(' *', '')}`} accessibilityState={{ disabled: !!disabled, expanded: open }} disabled={disabled} onPress={() => setOpen(true)} style={{ minHeight: 44, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.primarySoft, borderRadius: 8, opacity: disabled ? 0.45 : 1 }}><CalendarDays size={18} color={colors.primaryInk} /><Text style={[ui.label, { color: colors.primaryInk }]}>Chọn lịch</Text></Pressable>
     </View>
     <Text style={ui.small}>{hint ?? 'Chọn từ lịch hoặc nhập DD/MM/YYYY HH:mm. Giờ Việt Nam (UTC+7).'}</Text>
     {open && <VoucherCalendar label={label} value={value} onClose={() => setOpen(false)} onApply={next => { onChange(next); setOpen(false); }} />}
@@ -38,10 +38,10 @@ export function VoucherCalendar({ label, value, onClose, onApply }: { label: str
   const monthLabel = new Intl.DateTimeFormat('vi-VN', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${month}-01T00:00:00Z`));
   return <Modal transparent visible animationType="fade" onRequestClose={onClose}>
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 16, backgroundColor: '#00000066' }}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 12, backgroundColor: '#00000066' }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Đóng nền lịch" onPress={onClose} style={{ position: 'absolute', inset: 0 }} />
-        <View accessibilityViewIsModal style={[ui.card, { width: '100%', maxWidth: 380, maxHeight: '90%', padding: 12, gap: 8 }]}>
-          <View style={ui.between}><Text accessibilityRole="header" style={[ui.title, { flex: 1, fontSize: 16, lineHeight: 22 }]}>Chọn {label.replace(' *', '').toLowerCase()}</Text><Pressable accessibilityRole="button" accessibilityLabel="Đóng lịch" onPress={onClose} style={{ minWidth: controlSize, minHeight: controlSize, alignItems: 'center', justifyContent: 'center' }}><X size={18} color={colors.text} /></Pressable></View>
+        <View accessibilityViewIsModal style={[ui.card, { width: '100%', maxWidth: 380, maxHeight: '90%', padding: 10, gap: 8 }]}>
+          <View style={ui.between}><Text accessibilityRole="header" style={[ui.title, { flex: 1, fontSize: 15, lineHeight: 20 }]}>Chọn {label.replace(' *', '').toLowerCase()}</Text><Pressable accessibilityRole="button" accessibilityLabel="Đóng lịch" onPress={onClose} style={{ minWidth: controlSize, minHeight: controlSize, alignItems: 'center', justifyContent: 'center' }}><X size={18} color={colors.text} /></Pressable></View>
           <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: 8 }}>
             <View style={ui.between}>
               <Pressable accessibilityRole="button" accessibilityLabel="Tháng trước" onPress={() => move(-1)} style={{ minWidth: controlSize, minHeight: controlSize, alignItems: 'center', justifyContent: 'center' }}><Text style={[ui.title, { color: colors.primaryInk }]}>‹</Text></Pressable>
@@ -56,7 +56,7 @@ export function VoucherCalendar({ label, value, onClose, onApply }: { label: str
               })}
             </View>
             <Text style={ui.small}>Ngày đã chọn: {date.split('-').reverse().join('/')}</Text>
-            <View style={{ flexDirection: 'row', gap: 12 }}>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
               <View style={{ flex: 1 }}><Field compact label="Giờ (00–23)" value={hour} onChangeText={setHour} keyboardType="numeric" maxLength={2} selectTextOnFocus /></View>
               <View style={{ flex: 1 }}><Field compact label="Phút (00–59)" value={minute} onChangeText={setMinute} keyboardType="numeric" maxLength={2} selectTextOnFocus /></View>
             </View>
@@ -64,8 +64,8 @@ export function VoucherCalendar({ label, value, onClose, onApply }: { label: str
             {!valid && <Text accessibilityRole="alert" style={ui.error}>Nhập giờ từ 00 đến 23 và phút từ 00 đến 59.</Text>}
           </ScrollView>
           <View style={[ui.row, { justifyContent: 'flex-end', gap: 8 }]}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Hủy" onPress={onClose} style={{ minHeight: controlSize, paddingHorizontal: 12, paddingVertical: 6, justifyContent: 'center', borderRadius: 6, backgroundColor: colors.primarySoft }}><Text style={{ color: colors.primaryInk, fontSize: 12, fontWeight: '600' }}>Hủy</Text></Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="Áp dụng" accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={() => { if (valid) onApply(chosen); }} style={{ minHeight: controlSize, paddingHorizontal: 12, paddingVertical: 6, justifyContent: 'center', borderRadius: 6, backgroundColor: colors.primaryAction, opacity: valid ? 1 : 0.45 }}><Text style={{ color: colors.surface, fontSize: 12, fontWeight: '600' }}>Áp dụng</Text></Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Hủy" onPress={onClose} style={{ minHeight: controlSize, paddingHorizontal: 10, paddingVertical: 6, justifyContent: 'center', borderRadius: 6, backgroundColor: colors.primarySoft }}><Text style={{ color: colors.primaryInk, fontSize: 12, fontWeight: '600' }}>Hủy</Text></Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Áp dụng" accessibilityState={{ disabled: !valid }} disabled={!valid} onPress={() => { if (valid) onApply(chosen); }} style={{ minHeight: controlSize, paddingHorizontal: 10, paddingVertical: 6, justifyContent: 'center', borderRadius: 6, backgroundColor: colors.primaryAction, opacity: valid ? 1 : 0.45 }}><Text style={{ color: colors.surface, fontSize: 12, fontWeight: '600' }}>Áp dụng</Text></Pressable>
           </View>
         </View>
       </View>

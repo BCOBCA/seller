@@ -71,18 +71,18 @@ export function OrderDetailView({ order }: { order: OrderDetail }) {
 }
 
 const styles = StyleSheet.create({
-  card: { padding: 12, gap: 8, borderRadius: 8 },
-  title: { ...ui.title, fontSize: 15, lineHeight: 21 },
-  body: { ...ui.body, fontSize: 12, lineHeight: 18 },
-  label: { ...ui.label, fontSize: 12, lineHeight: 18 },
+  card: { padding: 10, gap: 8, borderRadius: 8 },
+  title: { ...ui.title, fontSize: 14, lineHeight: 20 },
+  body: { ...ui.body, fontSize: 12, lineHeight: 17 },
+  label: { ...ui.label, fontSize: 12, lineHeight: 17 },
   small: { ...ui.small, fontSize: 10, lineHeight: 16 },
-  layout: { gap: 12 }, wide: { flexDirection: 'row', alignItems: 'flex-start' },
-  main: { minWidth: 0, gap: 12 }, side: { gap: 12, minWidth: 0 }, sideWide: { width: 320 },
+  layout: { gap: 10 }, wide: { flexDirection: 'row', alignItems: 'flex-start' },
+  main: { minWidth: 0, gap: 10 }, side: { gap: 10, minWidth: 0 }, sideWide: { width: 320 },
   summary: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   field: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 },
-  fieldLabel: { ...ui.small, fontSize: 10, lineHeight: 16, flexShrink: 1 }, fieldValue: { ...ui.body, fontSize: 12, lineHeight: 18, textAlign: 'right', flexShrink: 1 },
+  fieldLabel: { ...ui.small, fontSize: 10, lineHeight: 16, flexShrink: 1 }, fieldValue: { ...ui.body, fontSize: 12, lineHeight: 17, textAlign: 'right', flexShrink: 1 },
   emphasis: { color: colors.primaryInk, fontWeight: '700' },
-  product: { flexDirection: 'row', alignItems: 'center', gap: 10 }, productInfo: { flex: 1, minWidth: 0, gap: 4 },
-  line: { borderTopWidth: 1, borderColor: colors.border, paddingTop: 10, gap: 6 },
+  product: { flexDirection: 'row', alignItems: 'center', gap: 8 }, productInfo: { flex: 1, minWidth: 0, gap: 4 },
+  line: { borderTopWidth: 1, borderColor: colors.border, paddingTop: 8, gap: 6 },
   voucher: { gap: 4 },
 });

@@ -43,7 +43,7 @@ function VoucherDetail({ storeId, id, open }: { storeId: string; id: string; ope
     {state.loading && <ActivityIndicator color={colors.primary} />}
     {!!state.error && <><Text style={ui.error}>{state.error}</Text><Button title="Thử lại" onPress={state.reload} /></>}
     {state.data && <VoucherDetailView detail={state.data} products={products} page={page} onPageChange={setPage} onCopy={canCopy ? () => void copyCode() : undefined} copied={copied} copyError={copyError} />}
-    {confirm && voucher && <Modal transparent visible animationType="fade" onRequestClose={() => { if (!pending.current) setConfirm(false); }}><View style={{ flex: 1, padding: 20, backgroundColor: '#00000066', justifyContent: 'center', alignItems: 'center' }}><View accessibilityViewIsModal style={[ui.card, { width: '100%', maxWidth: 460 }]}>
+    {confirm && voucher && <Modal transparent visible animationType="fade" onRequestClose={() => { if (!pending.current) setConfirm(false); }}><View style={{ flex: 1, padding: 16, backgroundColor: '#00000066', justifyContent: 'center', alignItems: 'center' }}><View accessibilityViewIsModal style={[ui.card, { width: '100%', maxWidth: 460 }]}>
       <Text style={ui.title}>Kết thúc voucher trước hạn?</Text><Text style={ui.body}>Khách sẽ không thể nhận hoặc áp dụng voucher vào đơn mới. Các đơn đã đặt giữ nguyên số tiền giảm.</Text>
       <Field label="Lý do kết thúc" value={reason} onChangeText={setReason} multiline maxLength={1000} editable={!busy} />
       {!!error && <Text accessibilityRole="alert" style={ui.error}>{error}</Text>}

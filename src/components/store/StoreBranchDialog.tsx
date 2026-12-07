@@ -74,9 +74,9 @@ export function StoreBranchDialog({ branch, busy, close, save, reload, purpose }
 }
 
 const styles = StyleSheet.create({
-  scrim: { flex: 1, backgroundColor: 'rgba(22,25,39,.4)', alignItems: 'center', justifyContent: 'center', padding: 16 },
-  dialog: { width: '100%', maxWidth: 560, maxHeight: '90%', backgroundColor: colors.surface, borderRadius: 14, padding: 20, gap: 12 },
-  heading: { flexDirection: 'row', alignItems: 'center', gap: 12, justifyContent: 'space-between' }, close: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  fields: { gap: 16 }, actions: { flexDirection: 'row', gap: 12 }, action: { flex: 1 },
-  roles: { gap: 8 }, role: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 }, checkbox: { width: 22, height: 22, borderWidth: 1, borderColor: colors.muted, borderRadius: 5, alignItems: 'center', justifyContent: 'center' }, checked: { backgroundColor: colors.primaryAction, borderColor: colors.primaryAction },
+  scrim: { flex: 1, backgroundColor: 'rgba(22,25,39,.4)', alignItems: 'center', justifyContent: 'center', padding: 12 },
+  dialog: { width: '100%', maxWidth: 560, maxHeight: '90%', backgroundColor: colors.surface, borderRadius: 14, padding: 16, gap: 10 },
+  heading: { flexDirection: 'row', alignItems: 'center', gap: 10, justifyContent: 'space-between' }, close: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  fields: { gap: 12 }, actions: { flexDirection: 'row', gap: 10 }, action: { flex: 1 },
+  roles: { gap: 8 }, role: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }, checkbox: { width: 22, height: 22, borderWidth: 1, borderColor: colors.muted, borderRadius: 5, alignItems: 'center', justifyContent: 'center' }, checked: { backgroundColor: colors.primaryAction, borderColor: colors.primaryAction },
 });
