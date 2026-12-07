@@ -1,6 +1,16 @@
 export type AffiliatePage<T> = { items: T[]; page: number; pageSize: number; totalItems: number; totalPages: number };
 export type ManagedAffiliateProduct = { id: string; name: string; imageUrl: string; categoryName: string; storeId: string; storeName: string; price: number; enabled: boolean; shopCommissionRate: number; platformCommissionRate: number; commissionRate: number; suspended: boolean; suspensionReason: string; revision: number; orderCount: number; shopCommissionAmount: number; platformFeeRate: number; estimatedShopNet: number };
 export type AffiliateSummary = { productCount: number; orderCount: number; sales: number; pendingShopCommission: number; settledShopCommission: number };
+export type AffiliateProductFilters = { search: string; status: string; categoryId: string; commissionRange: string; sort: string };
+export const defaultAffiliateProductFilters: AffiliateProductFilters = { search: '', status: '', categoryId: '', commissionRange: '', sort: 'newest' };
+export function affiliateProductsPath(storeId: string, filters: AffiliateProductFilters, page: number) {
+  const query = new URLSearchParams({ storeId, page: String(page), pageSize: '20', sort: filters.sort });
+  if (filters.search.trim()) query.set('search', filters.search.trim());
+  if (filters.status) query.set('status', filters.status);
+  if (filters.categoryId) query.set('categoryId', filters.categoryId);
+  if (filters.commissionRange) { const [min, max] = filters.commissionRange.split('-'); query.set('minCommissionRate', min); query.set('maxCommissionRate', max); }
+  return `/seller/affiliate/products?${query}`;
+}
 export type AffiliateOrder = { id: string; orderId: string; orderCode: string; productName: string; quantity: number; baseAmount: number; shopCommissionRate: number; shopCommissionAmount: number; platformCommissionAmount: number; status: string; orderStatus: string; createdAt: string; expectedSettlementAt: string | null; reversedShopAmount: number; reversedPlatformAmount: number };
 export function affiliateRate(text: string): number {
   if (!text.trim()) throw new Error('Nhập tỷ lệ hoa hồng shop lớn hơn 0% và tối đa 15%.');

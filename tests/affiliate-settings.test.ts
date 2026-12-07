@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { affiliateHistoryPath, affiliateHistoryState, affiliateRate, enrollmentRequest } from '../src/features/affiliate';
+import { affiliateHistoryPath, affiliateHistoryState, affiliateProductsPath, affiliateRate, defaultAffiliateProductFilters, enrollmentRequest } from '../src/features/affiliate';
 
 describe('Affiliate enrollment', () => {
+  it('sends product filters and sort to the server before twenty-item pagination', () => {
+    const [path, query] = affiliateProductsPath('shop/id', { ...defaultAffiliateProductFilters, search: '  Kẹp tóc  ', status: 'ACTIVE', categoryId: 'category-1', commissionRange: '0.05-0.10', sort: 'name' }, 2).split('?');
+    const params = new URLSearchParams(query);
+    expect(path).toBe('/seller/affiliate/products');
+    expect(Object.fromEntries(params)).toEqual({ storeId: 'shop/id', page: '2', pageSize: '20', sort: 'name', search: 'Kẹp tóc', status: 'ACTIVE', categoryId: 'category-1', minCommissionRate: '0.05', maxCommissionRate: '0.10' });
+    const clear = new URLSearchParams(affiliateProductsPath('shop', defaultAffiliateProductFilters, 1).split('?')[1]);
+    expect(clear.has('status')).toBe(false); expect(clear.has('minCommissionRate')).toBe(false);
+  });
   it('accepts percentages up to 15 and converts once to a decimal rate', () => {
     expect(affiliateRate('15')).toBe(.15);
     expect(affiliateRate('2,5')).toBe(.025);
