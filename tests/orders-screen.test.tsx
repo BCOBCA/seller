@@ -10,7 +10,7 @@ vi.mock('expo-router', () => ({ useFocusEffect: () => {}, useLocalSearchParams: 
 vi.mock('lucide-react-native', () => ({ ChevronRight: () => null, ShoppingBag: () => null }));
 vi.mock('../src/components/ui', () => ({
   Button: ({ title }: { title: string }) => <button>{title}</button>,
-  Card: Container, Page: ({ children, maxWidth }: { children: React.ReactNode; maxWidth: number }) => <main data-max-width={maxWidth}>{children}</main>, Chips: () => null, SearchField: () => null, StatusBadge: () => <span>Chờ xác nhận</span>, EmptyState: () => null,
+  Card: Container, Page: ({ children, maxWidth }: { children: React.ReactNode; maxWidth: number }) => <main data-max-width={maxWidth}>{children}</main>, Chips: ({ options }: { options: { key: string; label: string }[] }) => <nav>{options.map(option => <button key={option.key} data-filter={option.key}>{option.label}</button>)}</nav>, SearchField: () => null, StatusBadge: () => <span>Chờ xác nhận</span>, EmptyState: () => null,
   ProductPicture: ({ imageUrl }: { imageUrl?: string }) => imageUrl ? <img src={imageUrl} alt="Sản phẩm" /> : <span>Chưa có ảnh</span>,
 }));
 vi.mock('../src/features/store', () => ({ useSeller: () => ({ products: state.products, orders: [{ id: 'o1', customer: 'TRINH TRONG QUYEN', status: 'pending', createdAt: '2026-11-18T03:24:00Z', shipping: 0, items: [{ productId: 'p1', name: 'Kẹp Tóc Càng Cua', quantity: 1, price: 62900 }] }] }) }));
@@ -22,6 +22,14 @@ beforeEach(() => {
 
 it('aligns the orders page width with the seller products page', () => {
   expect(renderToStaticMarkup(<OrdersScreen />)).toContain('data-max-width="1280"');
+});
+
+it('gives aggregate returns and carrier returns distinct filter identities', () => {
+  const html = renderToStaticMarkup(<OrdersScreen />);
+  const keys = [...html.matchAll(/data-filter="([^"]+)"/g)].map(match => match[1]);
+  expect(new Set(keys).size).toBe(keys.length);
+  expect(html).toContain('data-filter="returned"');
+  expect(html).toContain('data-filter="carrier_returned"');
 });
 
 it.each([320, 375, 768, 1023])('shows readable stacked orders without a horizontal table at %ipx', width => {

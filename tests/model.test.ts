@@ -38,6 +38,12 @@ describe('seller orders', () => {
     const refunded = { ...order, id: 'refunded', status: 'refunded' as const };
     expect(filterOrders([order, cancelled, refunded], '', 'returned').map(item => item.id)).toEqual(['cancelled', 'refunded']);
   });
+  it('separates carrier returns from the combined cancellation and return group', () => {
+    const orders: Order[] = [order, ...(['cancelled', 'refunded', 'returned'] as const).map(status => ({ ...order, id: status, status }))];
+    expect(filterOrders(orders, '', 'returned').map(item => item.id)).toEqual(['cancelled', 'refunded', 'returned']);
+    expect(filterOrders(orders, '', 'carrier_returned').map(item => item.id)).toEqual(['returned']);
+    expect(filterOrders(orders, 'không có', 'carrier_returned')).toHaveLength(0);
+  });
   it('counts pending work and recognizes only completed merchandise as revenue', () => {
     const summary = summarize([order, { ...order, id: 'DH002', status: 'completed' }, { ...order, id: 'DH003', status: 'cancelled' }], [product, { ...product, id: 'p2', stock: 0 }]);
     expect(summary.revenue).toBe(240000);

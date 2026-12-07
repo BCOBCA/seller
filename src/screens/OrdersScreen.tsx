@@ -4,12 +4,11 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { Button, Card, Chips, EmptyState, Page, SearchField } from '../components/ui';
 import { OrdersTable } from '../components/dashboard/RecentOrders';
 import { filterOrders, queryValue, statusLabels } from '../features/model';
-import type { OrderStatus } from '../features/model';
+import type { OrderFilter, OrderStatus } from '../features/model';
 import { useSeller } from '../features/store';
 import { ui } from '../theme';
 
-type Filter = OrderStatus | 'all' | 'returned';
-const options: { key: Filter; label: string }[] = [{ key: 'all', label: 'Tất cả' }, { key: 'returned', label: 'Hủy / Trả hàng' }, ...Object.entries(statusLabels).filter(([key])=>key!=='delivered').map(([key, label]) => ({ key: key as OrderStatus, label }))];
+const options: { key: OrderFilter; label: string }[] = [{ key: 'all', label: 'Tất cả' }, { key: 'returned', label: 'Hủy / Trả hàng' }, ...Object.entries(statusLabels).filter(([key])=>key!=='delivered').map(([key, label]) => ({ key: key === 'returned' ? 'carrier_returned' as const : key as OrderStatus, label }))];
 
 export default function OrdersScreen() {
   const { width } = useWindowDimensions();

@@ -1,4 +1,5 @@
 export type OrderStatus = 'pending' | 'ready_to_ship' | 'shipping' | 'delivered' | 'completed' | 'cancelled' | 'refunded' | 'returned';
+export type OrderFilter = OrderStatus | 'all' | 'carrier_returned';
 export type ProductFilter = 'all' | 'active' | 'out' | 'hidden';
 export type ProductArt = 'tea' | 'shirt' | 'coffee' | 'gift';
 export type Product = { id: string; name: string; price: number; stock: number; active: boolean; category: string; art: ProductArt; imageUrl?: string; variantCount?: number };
@@ -37,9 +38,11 @@ export const merchandiseTotal = (order: Order) => order.items.reduce((total, ite
 export const orderTotal = (order: Order) => order.total ?? merchandiseTotal(order) + order.shipping;
 const normalize = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
 
-export function filterOrders(orders: Order[], query: string, status: OrderStatus | 'all' | 'returned'): Order[] {
+export function filterOrders(orders: Order[], query: string, status: OrderFilter): Order[] {
   const search = normalize(query);
-  return orders.filter(order => (status === 'all' || order.status === status || (status === 'completed' && order.status === 'delivered') || (status === 'returned' && (order.status === 'cancelled' || order.status === 'refunded'))) && normalize(`${order.code ?? order.id} ${order.customer}`).includes(search));
+  return orders.filter(order => (status === 'carrier_returned' ? order.status === 'returned'
+    : status === 'all' || order.status === status || (status === 'completed' && order.status === 'delivered') || (status === 'returned' && (order.status === 'cancelled' || order.status === 'refunded')))
+    && normalize(`${order.code ?? order.id} ${order.customer}`).includes(search));
 }
 
 export function filterProducts(products: Product[], query: string, filter: ProductFilter): Product[] {
