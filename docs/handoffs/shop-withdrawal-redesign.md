@@ -1,0 +1,8 @@
+# Shop withdrawal form
+
+- `ShopWithdrawalsScreen` now presents a compact 640px form matching the user withdrawal UI: pink balance/withdrawable strip, withdraw-all, amount, searchable bank directory, recipient inputs, summary and red submit. History uses a separate tab and retains statuses, masked account, rounding, references, unknown-transfer warning and pagination.
+- Seller endpoints remain unchanged. Uses shop min/max/revision and server available balance; reserved funds are not subtracted twice. Shop API has no saved recipient list or withdrawal fee setting: no saved-bank persistence added and no user withdrawal fee applied. Actual cash/rounding remains in history.
+- `shop-withdrawal.ts` validates amounts/recipient and classifies uncertain API outcomes. Controller keeps original payload/key through an unknown outcome, locks edits, prevents duplicate in-flight calls and resets on shop changes. Recipient account/holder clear after success; no PII persisted or logged.
+- BankPicker/directory snapshot reused from frontend; BankLogo uses existing React Native Image. No new dependency. Public logos may load from the existing directory CDN; account details are never sent there.
+- Validation: TypeScript and repository lint passed; full seller suite 45 files / 320 tests passed. New tests cover limits, decimal precision, missing data, recipient validation, uncertain outcomes and bank lookup.
+- Browser: isolated `.local/shop-wallet-preview` fixture, desktop/mobile, no horizontal page overflow, searched/selected MBBank, withdraw-all, fixture 503 locked inputs, retry success and history tab. Browser console clean. No real API payout, backend/migration change, production deployment or commit.
