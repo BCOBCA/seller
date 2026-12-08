@@ -4,14 +4,14 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import AffiliateScreen from '../src/screens/AffiliateScreen';
 import type { ManagedAffiliateProduct } from '../src/features/affiliate';
 
-const state = vi.hoisted(() => ({ storeId: 'my-shop', paths: [] as (string | null)[], suspended: false }));
+const state = vi.hoisted(() => ({ width: 1280, storeId: 'my-shop', paths: [] as (string | null)[], suspended: false }));
 function Container({ children }: React.PropsWithChildren) { return <div>{children}</div>; }
 vi.mock('react-native', () => ({
   View: Container, ScrollView: Container, Text: ({ children }: React.PropsWithChildren) => <span>{children}</span>,
   Pressable: ({ children, accessibilityLabel, accessibilityRole, disabled }: React.PropsWithChildren<{ accessibilityLabel?: string; accessibilityRole?: string; disabled?: boolean }>) => <button aria-label={accessibilityLabel} role={accessibilityRole} disabled={disabled}>{children}</button>,
   TextInput: ({ accessibilityLabel, value }: { accessibilityLabel: string; value: string }) => <input aria-label={accessibilityLabel} value={value} readOnly />,
   Modal: ({ visible, children }: React.PropsWithChildren<{ visible: boolean }>) => visible ? <div>{children}</div> : null,
-  ActivityIndicator: () => <span>Đang tải</span>, StyleSheet: { create: (s: unknown) => s, absoluteFill: {} }, useWindowDimensions: () => ({ width: 1280 }),
+  ActivityIndicator: () => <span>Đang tải</span>, StyleSheet: { create: (s: unknown) => s, absoluteFill: {} }, useWindowDimensions: () => ({ width: state.width }),
 }));
 vi.mock('lucide-react-native', () => Object.fromEntries(['ArrowDownUp', 'ChartNoAxesColumn', 'Check', 'CircleCheck', 'Grid2X2', 'MoreHorizontal', 'Pencil', 'Search', 'X', 'ChevronLeft', 'ChevronRight', 'ChevronsLeft', 'ChevronsRight', 'ChevronDown', 'Filter', 'BadgePercent', 'Coins', 'Info', 'Package', 'ShoppingCart', 'ChevronUp', 'Clock3', 'Handshake', 'Plus'].map(name => [name, () => null])));
 vi.mock('react-native-svg', () => ({ default: Container, Path: () => null, Rect: () => null, Ellipse: () => null }));
@@ -25,7 +25,7 @@ vi.mock('../src/features/use-vouchers', () => ({ useVoucherResource: (path: stri
   const data = !path ? undefined : path.includes('/summary?') ? { productCount: 1, orderCount: 0, sales: 0, pendingShopCommission: 1000, settledShopCommission: 2000 } : path.includes('/categories?') ? { items: [{ id: 'fashion', name: 'Thời trang' }] } : { items: [product], page: 1, pageSize: 20, totalItems: 1, totalPages: 1 };
   return { data, loading: false, error: '', reload: vi.fn() };
 } }));
-beforeEach(() => { state.storeId = 'my-shop'; state.paths = []; state.suspended = false; });
+beforeEach(() => { state.width = 1280; state.storeId = 'my-shop'; state.paths = []; state.suspended = false; });
 
 it('renders the redesigned seller workspace and requests its own shop with twenty-item paging', () => {
   const html = renderToStaticMarkup(<AffiliateScreen />);
@@ -46,4 +46,12 @@ it('does not request unscoped seller data before the shop is known', () => {
   state.storeId = '';
   renderToStaticMarkup(<AffiliateScreen />);
   expect(state.paths.every(path => path === null)).toBe(true);
+});
+
+it('collapses mobile filters into a button beside search', () => {
+  state.width = 390;
+  const html = renderToStaticMarkup(<AffiliateScreen />);
+  expect(html).toContain('aria-label="Mở bộ lọc Affiliate"');
+  expect(html).not.toContain('Tổng hoa hồng CTV');
+  expect(html.indexOf('Tìm sản phẩm Affiliate của shop')).toBeLessThan(html.indexOf('Mở bộ lọc Affiliate'));
 });

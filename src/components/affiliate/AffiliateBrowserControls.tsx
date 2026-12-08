@@ -7,6 +7,23 @@ import { colors } from '../../theme';
 
 export const affiliateProductStatuses = [{ key: '', label: 'Tất cả' }, { key: 'ACTIVE', label: 'Đang tham gia' }, { key: 'DISABLED', label: 'Chưa tham gia' }, { key: 'SUSPENDED', label: 'Đình chỉ' }];
 export const affiliateCommissionRanges = [{ key: '', label: 'Mọi tỷ lệ' }, { key: '0-0.05', label: 'Đến 5%' }, { key: '0.05-0.10', label: '5% – 10%' }, { key: '0.10-0.15', label: '10% – 15%' }, { key: '0.15-0.25', label: '15% – 25%' }];
+export function AffiliateMobileFilter({ filters, onChange }: { filters: AffiliateProductFilters; onChange: (value: Partial<AffiliateProductFilters>) => void }) {
+  const [open, setOpen] = useState(false);
+  const count = Number(!!filters.status) + Number(!!filters.commissionRange);
+  return <>
+    <Pressable accessibilityRole="button" accessibilityLabel="Mở bộ lọc Affiliate" accessibilityState={{ expanded: open }} onPress={() => setOpen(true)} style={({ pressed }) => [s.select, { flexShrink: 0 }, count > 0 && { borderColor: colors.primary, backgroundColor: colors.primarySoft }, pressed && { opacity: .65 }]}>
+      <Filter size={16} color={count ? colors.primaryInk : colors.text} /><Text style={[s.selectText, count > 0 && { color: colors.primaryInk }]}>Bộ lọc{count ? ` (${count})` : ''}</Text>
+    </Pressable>
+    <Modal transparent visible={open} animationType="fade" onRequestClose={() => setOpen(false)}>
+      <View style={s.overlay}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Đóng bộ lọc Affiliate" onPress={() => setOpen(false)} style={StyleSheet.absoluteFill} />
+        <View role="dialog" accessibilityViewIsModal accessibilityLabel="Bộ lọc Affiliate" style={{ width: '100%', maxWidth: 390, maxHeight: '85%' }}>
+          <ScrollView showsVerticalScrollIndicator={false} style={{ flexGrow: 0, flexShrink: 1 }}><AffiliateFilterPanel filters={filters} onChange={onChange} compact /></ScrollView>
+        </View>
+      </View>
+    </Modal>
+  </>;
+}
 export function AffiliateFilterPanel({ filters, onChange, compact = false }: { filters: AffiliateProductFilters; onChange: (value: Partial<AffiliateProductFilters>) => void; compact?: boolean }) {
   return <View style={[s.panel, compact && { width: '100%' }]}>
     <View style={s.filterHeader}><Filter size={17} color={colors.text} aria-hidden /><Text style={s.heading}>Bộ lọc</Text></View>
