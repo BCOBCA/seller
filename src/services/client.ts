@@ -159,7 +159,8 @@ export class SellerApi {
     const generation = this.generation;
     const controller = new AbortController();
     const verificationUpload = method === 'POST' && /^\/seller\/stores\/[^/]+\/verifications$/.test(path);
-    const timer = setTimeout(() => controller.abort(), verificationUpload ? 120000 : 15000);
+    const chatUpload = method === 'POST' && /^\/chat\/conversations\/[^/]+\/uploads$/.test(path);
+    const timer = setTimeout(() => controller.abort(), verificationUpload || chatUpload ? 120000 : 15000);
     try {
       const headers: Record<string, string> = { Accept: 'application/json', 'Content-Type': 'application/json' };
       if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;

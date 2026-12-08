@@ -9,6 +9,6 @@
     "ios": { "supportsTablet": true, "bundleIdentifier": "com.bcobca.seller" },
     "android": { "package": "com.bcobca.seller" },
     "web": { "output": "single", "name": "BCOBCA Seller" },
-    "plugins": ["expo-router"]
+    "plugins": ["expo-router", ["expo-image-picker", { "photosPermission": "Cho phép chọn ảnh và video để gửi tin nhắn cho khách hàng.", "cameraPermission": false, "microphonePermission": false }]]
   }
 }

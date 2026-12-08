@@ -26,7 +26,7 @@ vi.mock('react-native', () => {
     StyleSheet: { create: (styles: unknown) => styles, flatten: (styles: unknown[]) => Object.assign({}, ...styles) },
   };
 });
-vi.mock('lucide-react-native', () => Object.fromEntries(['Bell', 'BellOff', 'Check', 'X', 'Settings', 'ChevronDown', 'ChevronRight', 'Clock3', 'Megaphone', 'Package', 'Store'].map(name => [name, () => null])));
+vi.mock('lucide-react-native', () => Object.fromEntries(['MoreHorizontal', 'Bell', 'BellOff', 'Check', 'X', 'Settings', 'ChevronDown', 'ChevronRight', 'Clock3', 'Megaphone', 'Package', 'Store'].map(name => [name, () => null])));
 vi.mock('../src/services/api', () => ({ api: { get: vi.fn(), put: vi.fn() } }));
 
 beforeEach(() => { state.pathname = '/'; state.unread = false; });

@@ -27,6 +27,6 @@ export default function TabsLayout() {
       fontWeight: '600',
     },
   }}>
-    {sellerTabs.map(({ name, title, Icon }) => <Tabs.Screen key={name} name={name} options={{ title, tabBarIcon: ({ color, size }) => <Icon color={color} size={size} /> }} />)}
+    {sellerTabs.filter(tab => tab.name !== 'messages').map(({ name, title, Icon }) => <Tabs.Screen key={name} name={name} options={{ title, tabBarIcon: ({ color, size }) => <Icon color={color} size={size} /> }} />)}
   </Tabs>;
 }
