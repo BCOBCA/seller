@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Link } from 'expo-router';
-import { ArrowLeft, ChevronRight, Wallet, Warehouse } from 'lucide-react-native';
+import { ArrowLeft, ChevronRight, FileText, Wallet, Warehouse } from 'lucide-react-native';
 import { Card } from '../components/ui';
 import { StoreProfileEditor } from '../components/store/StoreProfileEditor';
 import { useSeller } from '../features/store';
@@ -19,6 +19,7 @@ export default function StoreScreen({ settings = false, warehouse = false }: { s
     {warehouse && <View accessibilityRole="tablist" accessibilityLabel="Loại địa chỉ kho hàng" style={styles.choices}>{([{ id: 'pickup', label: 'Địa chỉ lấy hàng' }, { id: 'return', label: 'Địa chỉ trả hàng' }] as const).map(item => <Pressable key={item.id} accessibilityRole="tab" accessibilityLabel={item.label} accessibilityState={{ selected: warehouseKind === item.id, disabled: editing }} disabled={editing} onPress={() => setWarehouseKind(item.id)} style={[styles.choice, styles.warehouseTab, warehouseKind === item.id && styles.selected]}><Text style={[ui.label, warehouseKind === item.id && { color: colors.primaryInk }]}>{item.label}</Text></Pressable>)}</View>}
     {settings && <Link href="/warehouse-addresses" asChild><Pressable accessibilityRole="link" accessibilityLabel="Quản lý địa chỉ kho hàng" style={styles.settingsLink}><Warehouse size={22} color={colors.primaryInk} /><View style={styles.linkBody}><Text style={ui.label}>Địa chỉ kho hàng</Text><Text style={ui.small}>Chọn địa chỉ lấy hàng và trả hàng từ các chi nhánh.</Text></View><ChevronRight size={20} color={colors.muted} /></Pressable></Link>}
     {!settings && !warehouse && stores.length > 1 && <Card><Text {...sectionHeading} style={ui.title}>Cửa hàng đang quản lý</Text><View style={styles.choices}>{stores.map(item => <Pressable key={item.id} accessibilityRole="radio" accessibilityState={{ checked: shop.id === item.id, disabled: editing }} disabled={editing} onPress={() => void selectStore(item.id)} style={({ pressed }) => [styles.choice, shop.id === item.id && styles.selected, pressed && { opacity: .7 }]}><Text style={ui.label}>{item.name}</Text></Pressable>)}</View>{editing && <Text style={ui.small}>Lưu hoặc hủy chỉnh sửa trước khi đổi cửa hàng.</Text>}</Card>}
+    {settings && <Link href="/seller-regulations" asChild><Pressable accessibilityRole="link" accessibilityLabel="Quy định dành cho nhà bán hàng" style={styles.settingsLink}><FileText size={22} color={colors.primaryInk} /><View style={styles.linkBody}><Text style={ui.label}>Quy định dành cho nhà bán hàng</Text><Text style={ui.small}>Quyền, trách nhiệm và chính sách hoạt động trên Sàn.</Text></View><ChevronRight size={20} color={colors.muted} /></Pressable></Link>}
     <StoreProfileEditor key={shop.id} storeId={shop.id} onEditingChange={setEditing} settingsOnly={settings} branchesOnly={warehouse} warehouseKind={warehouseKind} />
   </ScrollView>;
 }
