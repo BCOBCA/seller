@@ -20,3 +20,5 @@ export default function RootLayout() {
     </SafeAreaView>
   </SellerProvider></SafeAreaProvider>;
 }
+
+export { SystemErrorBoundary as ErrorBoundary } from '../src/components/system-error/SystemErrorScreen';

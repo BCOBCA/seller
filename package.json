@@ -4,6 +4,7 @@
   "private": true,
   "main": "index.ts",
   "scripts": {
+    "test:system-error": "node tests/system-error.node-test.mjs",
     "start": "expo start --port 8083",
     "android": "expo start --android --port 8083",
     "ios": "expo start --ios --port 8083",
