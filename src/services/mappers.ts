@@ -37,7 +37,7 @@ export function mapProduct(value: unknown): Product {
     category: text(p.category), art: 'gift', imageUrl: /^(https?:\/\/|\/)/i.test(imageUrl) ? imageUrl : '',
     ...(p.variantCount == null ? {} : { variantCount: integer(p.variantCount) }) };
 }
-const statusMap: Record<string, OrderStatus> = { PENDING: 'pending', CONFIRMED: 'ready_to_ship', READY: 'ready_to_ship', SHIPPING: 'shipping', DELIVERED: 'completed', COMPLETED: 'completed', CANCELLED: 'cancelled', REFUNDED: 'refunded', RETURNED: 'returned' };
+const statusMap: Record<string, OrderStatus> = { PENDING: 'pending', CONFIRMED: 'ready_to_ship', READY: 'ready_to_ship', SHIPPING: 'shipping', DELIVERED: 'completed', COMPLETED: 'completed', CANCELLED: 'cancelled', REFUNDED: 'refunded', DELIVERY_FAILED: 'delivery_failed', RETURNED: 'returned' };
 export function mapOrder(value: unknown): Order {
   const o = object(value);
   const status = statusMap[text(o.status)];

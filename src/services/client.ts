@@ -159,7 +159,7 @@ export class SellerApi {
     const generation = this.generation;
     const controller = new AbortController();
     const verificationUpload = method === 'POST' && /^\/seller\/stores\/[^/]+\/verifications$/.test(path);
-    const chatUpload = method === 'POST' && /^\/chat\/conversations\/[^/]+\/uploads$/.test(path);
+    const chatUpload = method === 'POST' && (/^\/chat\/conversations\/[^/]+\/uploads$/.test(path) || path === '/after-sales/attachments');
     const timer = setTimeout(() => controller.abort(), verificationUpload || chatUpload ? 120000 : 15000);
     try {
       const headers: Record<string, string> = { Accept: 'application/json', 'Content-Type': 'application/json' };

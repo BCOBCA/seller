@@ -4,6 +4,10 @@ import { expect, it, vi } from 'vitest';
 import { SellerGate } from '../src/components/SellerGate';
 
 const state = vi.hoisted(() => ({ phase: 'loading', error: 'Không có kết nối', reload: vi.fn(), onboard: vi.fn(), logout: vi.fn() }));
+const recovery = vi.hoisted(() => ({ retry: undefined as (() => void) | undefined }));
+vi.mock('../src/components/system-error/SystemErrorScreen', () => ({
+  SystemErrorScreen: ({ onRetry }: { onRetry: () => void }) => { recovery.retry = onRetry; return <section>Trang báo lỗi chung</section>; },
+}));
 vi.mock('react-native', () => ({
   View: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
   Text: ({ children }: { children?: React.ReactNode }) => <span>{children}</span>,
@@ -25,12 +29,22 @@ it.each(['loading', 'restoring'])('shows only the spinner and loading message du
   for (const text of ['<section', '<button', 'Đăng xuất', 'BE', 'Nội dung cửa hàng']) expect(html).not.toContain(text);
 });
 
-it.each(['empty', 'error'])('keeps recovery controls for %s', phase => {
-  state.phase = phase;
+it('keeps onboarding and recovery controls for an empty store', () => {
+  state.phase = 'empty';
   const html = renderToStaticMarkup(<SellerGate>Nội dung cửa hàng</SellerGate>);
   expect(html).toContain('Tải lại');
   expect(html).toContain('Đăng xuất');
-  expect(html).toContain(phase === 'empty' ? 'Tạo cửa hàng' : state.error);
+  expect(html).toContain('Tạo cửa hàng');
+});
+
+it('shows the shared error screen and retries loading without exposing internal errors', () => {
+  state.phase = 'error';
+  const html = renderToStaticMarkup(<SellerGate>Nội dung cửa hàng</SellerGate>);
+  expect(html).toContain('Trang báo lỗi chung');
+  for (const text of [state.error, 'Nội dung cửa hàng', 'Đăng xuất']) expect(html).not.toContain(text);
+  expect(recovery.retry).toBe(state.reload);
+  recovery.retry!();
+  expect(state.reload).toHaveBeenCalledOnce();
 });
 
 it.each(['ready', 'signed_out'])('keeps the expected screen for %s', phase => {

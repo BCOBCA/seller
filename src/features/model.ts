@@ -1,4 +1,4 @@
-export type OrderStatus = 'pending' | 'ready_to_ship' | 'shipping' | 'delivered' | 'completed' | 'cancelled' | 'refunded' | 'returned';
+export type OrderStatus = 'pending' | 'ready_to_ship' | 'shipping' | 'delivered' | 'completed' | 'cancelled' | 'refunded' | 'returned' | 'delivery_failed';
 export type OrderFilter = OrderStatus | 'all' | 'carrier_returned';
 export type ProductFilter = 'all' | 'active' | 'out' | 'hidden';
 export type ProductArt = 'tea' | 'shirt' | 'coffee' | 'gift';
@@ -10,6 +10,7 @@ export type Order = {
 };
 export type Shop = { name: string; phone: string; address: string };
 export const statusLabels: Record<OrderStatus, string> = {
+  delivery_failed: 'Giao thất bại do sự cố',
   pending: 'Chờ xác nhận', ready_to_ship: 'Chờ giao hàng', shipping: 'Đang giao', delivered: 'Hoàn thành', completed: 'Hoàn thành', cancelled: 'Đã hủy', refunded: 'Đã hoàn tiền', returned: 'Vận chuyển hoàn về shop',
 };
 export const productFilters: { key: ProductFilter; label: string }[] = [
