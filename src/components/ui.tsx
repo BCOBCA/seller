@@ -1,13 +1,12 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import type { StyleProp, TextInputProps, TextStyle, ViewStyle } from 'react-native';
-import { ArrowLeft, Coffee, Gift, Leaf, PackageOpen, RotateCw, Search, Shirt, Store } from 'lucide-react-native';
+import { ArrowLeft, Coffee, Gift, Leaf, PackageOpen, Search, Shirt, Store } from 'lucide-react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { colors, ui } from '../theme';
 import { statusLabels } from '../features/model';
 import type { OrderStatus, ProductArt } from '../features/model';
 import { DESKTOP_HEADER_WIDTH } from '../navigation/tabs';
-import { useSeller } from '../features/store';
 import { apiBaseUrl } from '../services/api';
 import { AutoGrowingTextInput } from './AutoGrowingTextInput';
 import { enableHorizontalMouseDrag } from './horizontal-mouse-drag';
@@ -17,7 +16,6 @@ export function Page({ title, titleStyle, subtitle, children, action, headerActi
 }) {
   const router = useRouter();
   const { width } = useWindowDimensions();
-  const { reload } = useSeller();
   const headingRef = useRef<React.ElementRef<typeof Text>>(null);
   useFocusEffect(useCallback(() => {
     if (Platform.OS === 'web') headingRef.current?.focus();
@@ -33,7 +31,7 @@ export function Page({ title, titleStyle, subtitle, children, action, headerActi
           {back && <Pressable accessibilityRole="button" accessibilityLabel="Quay lại" onPress={() => router.canGoBack() ? router.back() : router.replace('/')} style={styles.back}><ArrowLeft size={compact ? 18 : 22} color={colors.text} /></Pressable>}
           <View style={{ flex: 1, gap: 4 }}><Text ref={headingRef} {...(Platform.OS === 'web' ? { tabIndex: -1 } : {})} accessibilityRole="header" style={[styles.pageTitle, compact && { fontSize: 18, lineHeight: 25 }, titleStyle]}>{title}</Text>{subtitle && <Text style={[ui.small, compact && { fontSize: 10, lineHeight: 16 }]}>{subtitle}</Text>}</View>
         </View>
-        <View style={[ui.row, { marginLeft: 'auto' }]}>{headerAction}{action ?? <Pressable accessibilityRole="button" accessibilityLabel="Tải lại dữ liệu cửa hàng" onPress={() => void reload()} style={styles.back}><RotateCw size={compact ? 16 : 20} color={colors.primary} /></Pressable>}</View>
+        {(headerAction || action) && <View style={[ui.row, { marginLeft: 'auto' }]}>{headerAction}{action}</View>}
       </View>}
       {children}
       <Text style={[ui.small, { textAlign: 'center' }, compact && { fontSize: 10, lineHeight: 16 }]}>Dữ liệu cửa hàng từ hệ thống</Text>
