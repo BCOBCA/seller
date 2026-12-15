@@ -24,6 +24,7 @@ type SellerStore = State & {
   canWrite: boolean;
   canUpdateOrders: boolean;
   login: (identifier: string, password: string) => Promise<void>;
+  googleLogin: (idToken: string, password?: string) => Promise<boolean>;
   logout: () => Promise<void>;
   reload: () => Promise<void>;
   onboard: () => Promise<void>;
@@ -126,9 +127,17 @@ export function SellerProvider({ children }: { children: React.ReactNode }) {
     const user = await api.login(identifier, password);
     if (attempt === generation.current) await load(user);
   };
+  const googleLogin = async (idToken: string, password?: string) => {
+    const attempt = ++generation.current;
+    const user = await api.googleLogin(idToken, password);
+    if (!user) return false;
+    if (attempt === generation.current) await load(user);
+    return true;
+  };
   const logout = async () => {
     const run = ++generation.current;
     selectedStoreId.current = '';
+    onboarding.current = false;
     setState(initial);
     try { await api.logout(); }
     catch { if (run === generation.current) setState({ ...initial, error: 'Đã xóa phiên trong app nhưng chưa thu hồi được phiên trên máy chủ. Kiểm tra kết nối BE.' }); }
@@ -176,7 +185,7 @@ export function SellerProvider({ children }: { children: React.ReactNode }) {
     });
   };
   return <StoreContext.Provider value={{ ...state, hasUnreadNotifications, canWrite: false, canUpdateOrders: state.phase === 'ready' && !!state.user && !!state.shop.id,
-    login, logout, reload, onboard, selectStore, updateShopInfo, addCreatedProduct,
+    login, googleLogin, logout, reload, onboard, selectStore, updateShopInfo, addCreatedProduct,
     advanceOrder, saveProduct: readOnly, toggleProduct: readOnly, saveShop: readOnly }}>{children}</StoreContext.Provider>;
 }
 

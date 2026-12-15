@@ -18,6 +18,7 @@ export async function loadUnreadNotifications(getPage: (page: number) => Promise
 
 export function useUnreadNotifications(accountId?: string) {
   const [state, setState] = useState<{ accountId: string; unread: boolean }>();
+  if (state && state.accountId !== accountId) setState(undefined);
   useEffect(() => {
     if (!accountId) return;
     let active = true, generation = 0;

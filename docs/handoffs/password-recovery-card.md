@@ -1,0 +1,8 @@
+# Password recovery card
+
+- Matches the supplied split-card reference: blush illustration panel, rounded white form panel, blue email input, red gradient action, CSKH and back-to-login controls. Uses the user's replacement red padlock/reset illustration in `assets/password-recovery-lock.png`.
+- `PasswordRecoveryCard.tsx` contains presentation, fields, password visibility, primary action and support contact. Support uses the existing `mxh@baochi.online` address and has a mail-app failure fallback. `PasswordRecoveryForm.tsx` keeps the prior flow/API contract. Buyer retains the site header; Seller recovery no longer nests inside its login card.
+- Explicit image dimensions prevent the original large asset's intrinsic height stretching the card. Desktop card is 720px wide; below 700px it stacks with a smaller illustration. Platform font selection and accessible labels/busy states are included.
+- Validation: Buyer 783 tests; Seller 367 tests. Both typechecks and lint of all changed TS/TSX files pass. Browser uses synthetic API: full recovery succeeds on both apps and returns to login; Seller password field is empty afterward. At exact 320/768/1440px viewports both cards render with no horizontal overflow; 390px screenshots also inspected. Console is clean on the final mocked app runs.
+- Browser preview servers run in CI mode, so source changes require a restart/clear to avoid stale previews. Mobile DevTools pointer clicks were unreliable under emulation; DOM button activation was used for the flow smoke checks. Native device input and real mail delivery were not tested in this visual change.
+- No backend/API/dependency changes, commit or deployment. Existing Google authentication and recovery work remains uncommitted in the client repositories.

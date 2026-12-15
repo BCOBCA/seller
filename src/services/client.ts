@@ -6,7 +6,7 @@ export class ApiError extends Error {
 export type SessionUser = { id: string; fullName: string };
 export type ApiPage<T> = { items: T[]; total: number; page: number; pageSize: number };
 type Fetcher = (url: string, init?: RequestInit) => Promise<Response>;
-const publicAuthPaths = new Set(['/auth/login', '/auth/register-seller', '/auth/register', '/auth/forgot-password', '/auth/reset-password', '/auth/verify-email', '/auth/session', '/auth/refresh', '/auth/logout']);
+const publicAuthPaths = new Set(['/auth/login', '/auth/register-seller', '/auth/register', '/auth/forgot-password', '/auth/reset-password', '/auth/verify-email', '/auth/session', '/auth/refresh', '/auth/logout', '/auth/password-reset/verify-code', '/auth/password-reset/complete']);
 
 export class SellerApi {
   private token: string | null = null;
@@ -21,12 +21,30 @@ export class SellerApi {
   private refreshFailure: ApiError | null = null;
   private refreshRetryAt = 0;
   private expiredListeners = new Set<() => void>();
+  private requests = new Set<AbortController>();
+  private signedOut = false;
 
   constructor(private readonly baseUrl: string, private readonly fetcher: Fetcher = fetch, private readonly native = false) {}
 
   clear() {
     this.generation++; this.token = null; this.nativeRefreshToken = null; this.user = null; this.expiresAt = 0; this.refreshAt = 0;
     this.refreshing = null; this.restoring = null; this.refreshFailure = null; this.refreshRetryAt = 0;
+    this.requests.forEach(controller => controller.abort()); this.requests.clear();
+  }
+
+  private isSignedOut() {
+    if (this.signedOut) return true;
+    try { return !this.native && typeof window !== 'undefined' && window.localStorage?.getItem('bcobca-seller-signed-out') === '1'; }
+    catch { return false; }
+  }
+
+  private rememberSignedOut(value: boolean) {
+    this.signedOut = value;
+    if (this.native || typeof window === 'undefined') return;
+    try {
+      if (value) window.localStorage?.setItem('bcobca-seller-signed-out', '1');
+      else window.localStorage?.removeItem('bcobca-seller-signed-out');
+    } catch { /* In-memory cleanup still works when browser storage is unavailable. */ }
   }
 
   onSessionExpired(listener: () => void) {
@@ -109,6 +127,7 @@ export class SellerApi {
   }
 
   restoreSession(): Promise<SessionUser | null> {
+    if (this.isSignedOut()) return Promise.resolve(null);
     if (this.user) return Promise.resolve(this.user);
     if (this.restoring) return this.restoring;
     const generation = this.generation;
@@ -158,6 +177,7 @@ export class SellerApi {
   private async send(path: string, method: string, body?: unknown, idempotencyKey?: string): Promise<unknown> {
     const generation = this.generation;
     const controller = new AbortController();
+    this.requests.add(controller);
     const verificationUpload = method === 'POST' && /^\/seller\/stores\/[^/]+\/verifications$/.test(path);
     const chatUpload = method === 'POST' && (/^\/chat\/conversations\/[^/]+\/uploads$/.test(path) || path === '/after-sales/attachments');
     const timer = setTimeout(() => controller.abort(), verificationUpload || chatUpload ? 120000 : 15000);
@@ -189,7 +209,7 @@ export class SellerApi {
     } catch (error) {
       if (error instanceof ApiError) throw error;
       throw new ApiError('Không kết nối được BE. Kiểm tra máy chủ cổng 5000 và kết nối mạng.');
-    } finally { clearTimeout(timer); }
+    } finally { clearTimeout(timer); this.requests.delete(controller); }
   }
 
   get(path: string) { return this.request(path, 'GET'); }
@@ -237,12 +257,29 @@ export class SellerApi {
       this.assertGeneration(generation);
       const data = await this.send('/auth/login', 'POST', { identifier: identifier.trim(), password, deviceName: 'BCOBCA Seller' });
       this.assertGeneration(generation);
-      return this.acceptSession(data);
+      const user = this.acceptSession(data);
+      this.rememberSignedOut(false);
+      return user;
+    });
+  }
+
+  async googleLogin(idToken: string, password?: string): Promise<SessionUser | null> {
+    this.clear();
+    const generation = this.generation;
+    return this.withSessionLock(async () => {
+      this.assertGeneration(generation);
+      const data = await this.send('/auth/google', 'POST', { idToken, password, application: 'seller', deviceName: 'BCOBCA Seller', registrationPlatform: this.native ? 'native' : 'web' });
+      this.assertGeneration(generation);
+      if (data && typeof data === 'object' && 'requiresPassword' in data && data.requiresPassword === true) return null;
+      const user = this.acceptSession(data);
+      this.rememberSignedOut(false);
+      return user;
     });
   }
 
   async logout(): Promise<void> {
     const refreshToken = this.nativeRefreshToken;
+    this.rememberSignedOut(true);
     this.clear();
     // Local state is cleared immediately even if the logout request fails.
     await this.withSessionLock(() => this.send('/auth/logout', 'POST', { refreshToken }));
