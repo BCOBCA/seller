@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --pool=threads",
     "lint": "eslint app src tests",
+    "test:web-app": "node --experimental-strip-types --test tests/web-app-install.node-test.mjs tests/web-app-assets.node-test.mjs",
     "build": "expo export --platform web"
   },
   "dependencies": {

@@ -6,6 +6,7 @@ import { Card } from '../components/ui';
 import { StoreProfileEditor } from '../components/store/StoreProfileEditor';
 import { useSeller } from '../features/store';
 import { colors, sectionHeading, ui } from '../theme';
+import { WebAppInstallButton } from '../components/WebAppInstallButton';
 
 export default function StoreScreen({ settings = false, warehouse = false }: { settings?: boolean; warehouse?: boolean }) {
   const { shop, stores, selectStore, logout } = useSeller();
@@ -29,6 +30,7 @@ export default function StoreScreen({ settings = false, warehouse = false }: { s
     {!settings && !warehouse && stores.length > 1 && <Card><Text {...sectionHeading} style={ui.title}>Cửa hàng đang quản lý</Text><View style={styles.choices}>{stores.map(item => <Pressable key={item.id} accessibilityRole="radio" accessibilityState={{ checked: shop.id === item.id, disabled: editing }} disabled={editing} onPress={() => void selectStore(item.id)} style={({ pressed }) => [styles.choice, shop.id === item.id && styles.selected, pressed && { opacity: .7 }]}><Text style={ui.label}>{item.name}</Text></Pressable>)}</View>{editing && <Text style={ui.small}>Lưu hoặc hủy chỉnh sửa trước khi đổi cửa hàng.</Text>}</Card>}
     {settings && <Link href="/seller-regulations" asChild><Pressable accessibilityRole="link" accessibilityLabel="Quy định dành cho nhà bán hàng" style={styles.settingsLink}><FileText size={22} color={colors.primaryInk} /><View style={styles.linkBody}><Text style={ui.label}>Quy định dành cho nhà bán hàng</Text><Text style={ui.small}>Quyền, trách nhiệm và chính sách hoạt động trên Sàn.</Text></View><ChevronRight size={20} color={colors.muted} /></Pressable></Link>}
     <StoreProfileEditor key={shop.id} storeId={shop.id} onEditingChange={setEditing} settingsOnly={settings} branchesOnly={warehouse} warehouseKind={warehouseKind} />
+    {settings && <WebAppInstallButton variant="card" disabled={logoutBusy} />}
     {settings && <Pressable accessibilityRole="button" accessibilityLabel="Đăng xuất" accessibilityState={{ disabled: logoutBusy, busy: logoutBusy }} disabled={logoutBusy} onPress={signOut} style={({ pressed }) => [styles.settingsLink, (pressed || logoutBusy) && { opacity: .6 }]}>
       <LogOut size={22} color={colors.primaryInk} /><View style={styles.linkBody}><Text style={[ui.label, { color: colors.primaryInk }]}>{logoutBusy ? 'Đang đăng xuất…' : 'Đăng xuất'}</Text><Text style={ui.small}>Xóa phiên đăng nhập và dữ liệu tài khoản trên thiết bị này.</Text></View>
     </Pressable>}
